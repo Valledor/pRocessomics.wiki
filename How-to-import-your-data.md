@@ -1,7 +1,3 @@
-# pRocessomics
-pRocessomics makes the integration of different omic levels easy. In this page you will learn how to prepare your data and import it to be used in pRocessomics.
-
-## Data import
 The first problem that new users face when using bioinformatic tools is introducing their data in the script/program/... To ease this problem pRocessomics has a built-in function to import data directly from an excel file. This function is called **importfromexcel**. This function creates a dataset list to be further used in pRocessomics, and also perform some initial quality and consistency checks. If data is not OK it will give the user some hints to correct it.
 
 The best/quickest approach to prepare your data to be used in pRocessomics is download a template or an example file and prepare your data in the same way. 

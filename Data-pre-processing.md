@@ -76,7 +76,7 @@ in consequence we recommend the imputation of a maximum of 1 value(s).
 which corresponds to a 0.34 threshold.
 Press [enter] to accept this suggesion or introduce your threshold value [0:1] and press [enter]: 
 ```
-As a general rule you should never impute a value if more than 20% (0.2 threshold) of the variable values are missing in its corresponding treatment. However if you have three or four replicates, results are more reliable with imputation than w/o imputation, so this threshold can be increased up to 0.34
+As a general rule you should never impute a value if more than 20% (0.2 threshold) of the variable values are missing in its corresponding treatment. However if you have three or four replicates, results are more reliable with imputation than w/o imputation, so this threshold can be increased up to 0.34.
 
 ```
 Now you need to define which imputation method do you want
@@ -193,5 +193,25 @@ Press [enter] to continue:
 Output object name was not set by user. Employing default name:  uvdataset_preprocessed
 Job finished!
 ```
-Since we didn't pass any argument to preproces_wizard() the preprocessed dataset were created in global environment with the name `uvdataset_preprocessed`. This object will have the same levels than uvdataset, but only proteome and metabolome were processed.
+Since we didn't pass any argument to preproces_wizard() the preprocessed dataset were created in global environment with the name `uvdataset_preprocessed`. This object will have the same levels than uvdataset, but only proteome and metabolome were processed. Please check package man page of `preprocess_omic_list` for more information
+
+
+If you don't like this wizards, with so many text, questions and answers, you can always employ core function directly from command line:
+```
+mypreprocesseddata <- preprocess_omic_list(datalist, initialrow=1, initialcolumn=3, treatment1col=1, treatment2col=2,
+treatment=1, combinetreatments=NULL, imputation=NULL, abdbal=NULL, threshold=0.25, k=3, parallel=FALSE)
+```
+
+Arguments:
+* `datalist` List with different omic levels. Elements in list should be named.
+* `initialrow` First row of numeric data within datasets.
+* `initialcolumn` First column of numeric data within datasets.
+* `treatment1col` Column number in which treatment 1 is indicated.
+* `treatment2col` Column number in which treatment 2 is indicated (if applicable).
+* `treatment` 1 dataset will be split by treatment 1; 2, dataset will be split by treatment 2; 3, dataset will be split by treatments1&2
+* `imputation` Method for imputation, "RF" - Random Forests ,"KNN" - K-nearest neighbor, or "none". If NULL Random Forest methods will be employed.This can be provided as a single value or a vector with the same number of elements than list. Each vector element can be a different imputation method or none.
+* `abdbal` Abundance balancing normalization. "sample" - sample centric approach, "AvgIntensity" - data will be processed according to a sample centric approach and then each value is multipled by average intensity. "TreatAvgIntensity" - data is sample centric normalized and then multiplied by the average intensity of samples of specific treatments. "none" - no abundance balancing is performed.
+* `threshold` Maximum number of NAs, in 0/00, per variable to be imputed.
+* `k` integer. Number of neighbors employed in KNN algorithm.
+* `parallel` boleean. If parallel=TRUE missing value imputation algorithm will be run in parallel.
 

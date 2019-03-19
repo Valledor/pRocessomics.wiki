@@ -1,6 +1,10 @@
 If you have imported your data with our wizard, you should have your list containing the omic level(s) of your dataset. The class of this object is `pRoDS` (pRocessomicsDataSet). Pre-processing wizard will recognize all objects with class `pRoDS`automatically, and ask you for selecting one of these objects for further processing. If you have imported your dataset manually, please give this class to your dataset (`> class(yourdataset) <- "pRoDS"`), you should answer some questions about your data structure before starting.
 
+Now its time to start preprocessing wizard. You can use this function as it is or provide one argument, the name of the output object.
+
 ```
+> preprocess_wizard()
+
 #################################################################
 #      Welcome to pRocessomics data preprocessing wizard        #
 #################################################################
@@ -32,7 +36,7 @@ Imported information about treatment(s), initial column and row from previous st
 	Initialcolumn:  2 	Treatment1:  1 	Treatment2: NA
 Press [enter] to continue...
 ```
-ddddd
+If the settings file of your dataset is not available in R global environment, you will be asked to answer some questions, in a similar way to [importfromexcel()](/How-to-import-your-data).
 
 ```
 Now we are ready to start working with your data. 
@@ -53,7 +57,7 @@ values will be imputed, they will need to satisfy some rules that will
 be later defined.
 Do you want to perform imputation (yes) or transform all your missing data into 0s? (no) (Yes/no/cancel) 
 ```
-djdjdjd
+The first question you should answer is if you want to perform data imputation or not. If you are not familiar to data imputation please have a look to our [webpage with statistical concepts](/Biostatistical-concepts-for-dummies). As a thumb rule we recommend performing data imputation for all omic levels, since these methodologies are prone to produce missing values. In general we cannot recommend imputing values in qPCR, physiological, and biochemical data without a good understanding of how these missing values were generated.
 
 ```
 Since you want to perform a missing value imputation you must decide a rule
@@ -72,7 +76,7 @@ in consequence we recommend the imputation of a maximum of 1 value(s).
 which corresponds to a 0.34 threshold.
 Press [enter] to accept this suggesion or introduce your threshold value [0:1] and press [enter]: 
 ```
-ddddd
+As a general rule you should never impute a value if more than 20% (0.2 threshold) of the variable values are missing in its corresponding treatment. However if you have three or four replicates, results are more reliable with imputation than w/o imputation, so this threshold can be increased up to 0.34
 
 ```
 Now you need to define which imputation method do you want
@@ -85,7 +89,7 @@ number of the method of your choice and press [enter]:
 
 Selection: 1
 ```
-dddd
+Now you need to choose which algorithm you want to use for imputation. In pRocessomics we have implemented RF and KNN, RF is slightly superior to KNN but both give good results, please have a look to our [webpage with statistical concepts](/Biostatistical-concepts-for-dummies). 
 
 ```
 Finally it is time to decide if you want to balance your data. This
@@ -105,7 +109,8 @@ for further information.
 
 Selection: 3
 ```
-dddd
+It is important to normalize abundances of your variables, in order to correct some biases related to unequal loading of sample. Sample centric (sample) and Average Intensity (AvgIntensity) are the most frequent approaches to balance abundances.  Please have a look to our [webpage with statistical concepts](/Biostatistical-concepts-for-dummies) if you have any doubts. 
+
 ```
 Select which omic levels you want to process with this settings:
 
@@ -117,11 +122,13 @@ Select which omic levels you want to process with this settings:
 Enter one or more numbers separated by spaces, or an empty line to cancel
 1: 1 2
 
-```
-ddd
-
-```
 Do you want to employ parallel computing to speed up processing? (Yes/no/cancel) Yes
+```
+As we said above, imputation and abundance balancing is generally applied only to omic datasets. **You can preprocess _n_ levels of your dataset with some settings and later repeat the process with different settings and omic levels**. So you can use this wizard over one omic level, then apply the wizard over resulting file and process other dataset, and so on.
+Furthermore you can choose if you want to use parallel computing or not for speeding things up.
+
+Now you get some verbosity explaining the different steps of preprocessing:
+```
 [1] "Random Forest or none imputation method has been selected. k value will be ignored"
 
 MISSING VALUE IMPUTATION
@@ -174,7 +181,6 @@ proteome, metabolome were respectively balanced employing AvgIntensity, AvgInten
 
 
 
-
 		IMPORTANT INFORMATION
 Notice that final output will have the same levels than the original input
 despite not all omic levels were pre-processed. The levels that were not
@@ -187,6 +193,5 @@ Press [enter] to continue:
 Output object name was not set by user. Employing default name:  uvdataset_preprocessed
 Job finished!
 ```
-
-
+Since we didn't pass any argument to preproces_wizard() the preprocessed dataset were created in global environment with the name `uvdataset_preprocessed`. This object will have the same levels than uvdataset, but only proteome and metabolome were processed.
 

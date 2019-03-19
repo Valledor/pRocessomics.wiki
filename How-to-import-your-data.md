@@ -53,6 +53,3 @@ Obviously you can also do that in the hard way. In this case you can import the 
 ```
   > mydatalist <- list("proteins"=table1,"metabolites"=table2,...)
 ```
-***
-
-***

@@ -1,5 +1,8 @@
 pRocessomics is intended to work with label-free proteomic (generated employing MaxQuant, ProteomeDiscoverer, ...), metabolomic (mzMine, Progenesis, ...), transcriptome (NGS, qPCR), physiology and phenotype datasets. At this moment pRocessomics will only handle numerical (continuous) variables, being unable to process categorical.
 
+In this page you will learn how to import your datasets and your annotations files (optional)
+
+## Importing datasets
 The first problem that new users face when using bioinformatic tools is introducing their data in the script/program/... To ease this problem pRocessomics has a built-in function to import data directly from an excel file. This function is called **importfromexcel**. This function creates a dataset list to be further used in pRocessomics, and also perform some initial quality and consistency checks. If data is not OK it will give the user some hints to correct it.
 
 The best/quickest approach to prepare your data to be used in pRocessomics is download a template or an example file and prepare your data in the same way. 
@@ -51,4 +54,10 @@ Hint: Case (sample) names should be indicated in the first column of each tables
 Obviously you can also do that in the hard way. In this case you can import the different tables of your different datasets creating a list. List should be named. It is not necessary to create `_dsettings`file by yourself, it will be created when using `preprocessing_wizard()`.
 ```
   > mydatalist <- list("proteins"=table1,"metabolites"=table2,...)
+```
+
+## Importing annotations
+```
+Oooooppppssss!!!! Section not available!!!
+Please check back soon
 ```

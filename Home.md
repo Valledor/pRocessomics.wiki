@@ -7,7 +7,7 @@ This document started as internal draft and now we are documenting everything in
 ## Index:
 * pRocessomics overview
 * Learn by doing:
-   + Case study 1: Response to UV light in _Pinus radiata_
+   + [Case study 1](/Case-Study-1:-UV-stress-response-in-Pinus-radiata): Response to UV light in _Pinus radiata_
    + Case study 2: Nitrogen deprivation in _Chlamydomonas reinhardtii_
 * [Preparing and importing your data and annotations](/How-to-import-your-data)
 * Pre-processing your data

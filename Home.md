@@ -1,4 +1,17 @@
-Welcome to the pRocessomics wiki!
+# Welcome to the pRocessomics wiki!
 
-
-pRocessomics is a simple but feature-rich pipeline for the statistical process of omics datasets. It was born out of the observation that this process is annoying and sometimes confusing; furthermore all the individual pieces of the process exist already but the available integrative solutions either don’t work, lack functions, are overly complicated or rely on non-free software. With pRocessomics you can perform state-of-the-art analyses done in less than 6 lines of code! And the best part is that you don’t almost even need to know R to use pRocessomics if you follow our detailed case studies! Furthermore a point-and-click interface is coming soon!
+pRocessomics is a simple but feature-rich pipeline for the statistical process of omics datasets. It was born out of the observation that this process is annoying and sometimes confusing; furthermore all the individual pieces of the process exist already but the available integrative solutions either don’t work, lack functions, are overly complicated or rely on non-free software. With pRocessomics you can perform state-of-the-art analyses done in less than 6 lines of cod
+***
+This document started as internal draft and now we are documenting everything in our package and also developing case studies. In consequence, sections might not be clear, bugs are expected, and a lot of features will be soon introduced. 
+***
+## Index:
+* pRocessomics overview
+* Learn by doing:
+   + Case study 1: Response to UV light in _Pinus radiata_
+   + Case study 2: Nitrogen deprivation in _Chlamydomonas reinhardtii_
+* [Preparing and importing your data and annotations](/How-to-import-your-data)
+* Pre-processing your data
+* Basic workflow of pRocessomics
+* Exporting your data
+* Statistical advisor
+* [Statistical Concepts for dummies](/Biostatistical-concepts-for-dummies)

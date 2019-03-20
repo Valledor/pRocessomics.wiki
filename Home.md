@@ -7,11 +7,11 @@ This document started as internal draft and now we are documenting everything in
 ## Index:
 * pRocessomics overview
 * Learn by doing:
-   + [Case study 1](/Case-Study-1:-UV-stress-response-in-Pinus-radiata): Response to UV light in _Pinus radiata_
+   + [Case study 1](https://github.com/Valledor/pRocessomics/wiki/Case-Study-1:-UV-stress-response-in-Pinus-radiata): Response to UV light in _Pinus radiata_
    + Case study 2: Nitrogen deprivation in _Chlamydomonas reinhardtii_
-* [Preparing and importing your data and annotations](../How-to-import-your-data)
+* [Preparing and importing your data and annotations](https://github.com/Valledor/pRocessomics/wiki/How-to-import-your-data)
 * Pre-processing your data
 * Basic workflow of pRocessomics
 * Exporting your data
 * Statistical advisor
-* [Statistical Concepts for dummies](../Biostatistical-concepts-for-dummies)
+* [Statistical Concepts for dummies](https://github.com/Valledor/pRocessomics/wiki/Biostatistical-concepts-for-dummies)

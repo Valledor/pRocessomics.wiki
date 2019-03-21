@@ -7,7 +7,8 @@ The first problem that new users face when using bioinformatic tools is introduc
 
 The best/quickest approach to prepare your data to be used in pRocessomics is download a template or an example file and prepare your data in the same way. 
 * [Download template file](/datasets/datasettemplate.xlsx)
-* [Download UV dataset](/datasets/uvdataset.xlsx)
+* [Download Pinus UV stress response dataset](/datasets/uvdataset.xlsx) Pascual et al. 2017. Molecular & Cellular Proteomics 16 (3), 485-501
+* [Download Nitrogen deprivation dataset](/datasets/ndataset.xlsx) Valledor et al. 2014. Biotechnology for biofuels 7 (1), 171
 
 Please consider that if you want to use this parser the different omic levels within your dataset (from 1 to n) must be integrated in the same Excel file, with one sheet per level. Each Excel sheet should be named with the name you want to give to each omic level. 
 

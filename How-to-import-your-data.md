@@ -1,6 +1,6 @@
-pRocessomics is intended to work with label-free proteomic (generated employing MaxQuant, ProteomeDiscoverer, ...), metabolomic (mzMine, Progenesis, ...), transcriptome (NGS, qPCR), physiology and phenotype datasets. At this moment pRocessomics will only handle numerical (continuous) variables, being unable to process categorical.
+pRocessomics is intended to work with massive data from label-free proteomic (generated employing MaxQuant, ProteomeDiscoverer, ...), metabolomic (mzMine, Progenesis, ...), transcriptome (NGS, qPCR), physiology and phenotype datasets. At this moment pRocessomics will only handle numerical (continuous) variables, being unable to process categorical.
 
-In this page you will learn how to import your datasets and your annotations files (optional)
+In this page, you will learn how to import your datasets and your annotations files (optional).
 
 ## Importing datasets
 The first problem that new users face when using bioinformatic tools is introducing their data in the script/program/... To ease this problem pRocessomics has a built-in function to import data directly from an excel file. This function is called **importfromexcel**. This function creates a dataset list to be further used in pRocessomics, and also perform some initial quality and consistency checks. If data is not OK it will give the user some hints to correct it.
@@ -10,11 +10,11 @@ The best/quickest approach to prepare your data to be used in pRocessomics is do
 * [Download Pinus UV stress response dataset](/datasets/uvdataset.xlsx) (Pascual et al. 2017. Molecular & Cellular Proteomics 16 (3), 485-501)
 * [Download Nitrogen deprivation dataset](/datasets/ndataset.xlsx) (Valledor et al. 2014. Biotechnology for biofuels 7 (1), 171)
 
-Please consider that if you want to use this parser the different omic levels within your dataset (from 1 to n) must be integrated in the same Excel file, with one sheet per level. Each Excel sheet should be named with the name you want to give to each omic level. 
+Please, consider that if you want to use this parser the different omic levels within your dataset (from 1 to n) must be integrated in the same Excel file, with one sheet per level. Each Excel sheet should be named with the name you want to give to each omic level. 
 
-As a golden rule: cases (samples) data will be in rows, while variables will be in columns. First column must indicate the name of the cases or samples, these names should be the same across the different omic levels. All omic levels should have the same number of cases (this is a current limitation of this package). We recommend that second and third column will correspond to the different treatments you applied to your data. Most of the times you will only need one column, since only one treatment/factor was tested. Inmmediately after these columns, variables (proteins, metabolites, rnas, ...) should be indicated. We strongly recommend that you employ protein, metabolite, gene, ... accessions instead of defline or description for naming variables. Later you will be able to upload an annotation matrix to get the most of your data.
+As a golden rule: cases (samples) data will be in rows, while variables will be in columns. First column must indicate the name of the cases or samples, these names should be the same across the different omic levels. All omic levels should have the same number of cases (this is a current limitation of this package). We recommend that second and third column will correspond to the different treatments you applied to your data. Most of the times you will only need one column, since only one treatment/factor was tested. Immediately after these columns, variables (proteins, metabolites, RNAs, ...) should be indicated. We strongly recommend that you employ protein, metabolite, gene, ... accessions instead of define or description for naming variables. Later you will be able to upload an annotation matrix to get the most of your data.
 
-With an Excel file properly formated, importing data is trivial since we have developed an interactive wizard that does the job. First run the function. It has only one argument, the name you want to give to your dataset, but if it is not present it will ask you for one.
+With an Excel file, properly formatted, importing data is trivial since we have developed an interactive wizard that does the job. First run the function. It has only one argument, the name you want to give to your dataset, but if it is not present it will ask you for one.
 
 ```
   > importfromexcel()
@@ -49,10 +49,10 @@ If something goes wrong you should will get a detailed error message with some s
 ```
 TABLE ERROR: Error in case names in proteins metabolites dataset(s).
 
-Hint: Case (sample) names should be indicated in the first column of each tables, futhermore these names should be the same across datasets. Cases should also have the same order in all sheets.
+Hint: Case (sample) names should be indicated in the first column of each tables, furthermore, these names should be the same across datasets. Cases should also have the same order in all sheets.
 ```
 
-Obviously you can also do that in the hard way. In this case you can import the different tables of your different datasets creating a list. List should be named. It is not necessary to create `_dsettings`file by yourself, it will be created when using `preprocessing_wizard()`.
+Obviously, you can also do that in the hard way. In this case you can import the different tables of your different datasets creating a list. List should be named. It is not necessary to create `_dsettings`file by yourself, it will be created when using `preprocessing_wizard()`.
 ```
   > mydatalist <- list("proteins"=table1,"metabolites"=table2,...)
 ```
@@ -93,13 +93,13 @@ Press [enter] to continue
 
 A file produced by Mercator was detected. Starting parsing process
 We have detected 918 duplicated cases in your annotation table
-Do you want to manually choose each annonation (yes) or keep duplicates (no)? (Yes/no/cancel)
+Do you want to manually choose each annotation (yes) or keep duplicates (no)? (Yes/no/cancel)
 ```
-As you can see above, there are 918 duplicities in our dataset. Here we can choose keep all annotations, or select which annotation we want to keep, case per case (not very useful if the number of duplicates is high).
+As you can see above, there are 918 duplicities in our dataset. Here we can choose to keep all annotations, or select which annotation we want to keep, case per case (not very useful if the number of duplicates is high).
 ```
-Do you want to manually choose each annonation (yes) or keep duplicates (no)? (Yes/no/cancel) n
+Do you want to manually choose each annotation (yes) or keep duplicates (no)? (Yes/no/cancel) n
 ```
-If you have previously imported a dataset using importfromexcel, annotation file will be filtered, keeping only those accessions that will be later employed. This will reduce disk use and speed up things. If you don't want to do this is OK. Select "none of te above" and you'll be asked to introduce a name for the annotation object. This object will be obviously unfiltered.
+If you have previously imported a dataset using importfromexcel, annotation file will be filtered, keeping only those accessions that will be later employed. This will reduce disk use and speed up things. If you don't want to do this is OK. Select "none of the above" and you'll be asked to introduce a name for the annotation object. This object will be obviously unfiltered.
 ```
 We have detected the following datasets available.
 Please enter the number of the dataset matching these

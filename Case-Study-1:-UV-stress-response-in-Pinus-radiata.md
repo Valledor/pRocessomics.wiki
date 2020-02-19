@@ -2,17 +2,17 @@
 Download and install this package from repository
 
 # Data import
-Already attached dataset is a list class object and contains four omic layers: proteome, metabolome, gene expression and, physiology. This dataset comes from an adaptive study of pinus radiata upon UV stress (Pascual et al., 2016).
+Already attached dataset is a list class object and contains four omic layers: proteome, metabolome, gene expression and, physiology. This dataset comes from an adaptive study of _Pinus radiata_ upon UV stress (Pascual et al., 2016).
 Please note all listed omic layers are named and follow the same main structure, the treatment column is always located at the same position and also do the numeric data (columns & rows).
 
 **Having an adequate data structure is required for working with pRocessomics**. If you overcome this obstacle, the use of this package will be very simple.
 
 This package is meant to work with lists, even if you only want to process a single omic dataset you need your table to be in a list.
-The different elements in the list should be named (proteins, metabolites, etc.) and have the same number of rows. Each row correspond to a sample. Samples should have the same order within the different datasets to be analyzed (if you want to integrate the different datasets).
+The different elements in the list should be named (proteins, metabolites, etc.) and have the same number of rows. Each row corresponds to a sample. Samples should have the same order within the different datasets to be analyzed (if you want to integrate the different datasets).
 
 If you have troubles importing your data into pRocessomics, [**please check this tutorial**](/dataimport.md).
 
-For this case stady you only need to load sample dataset. 
+For this case study you only need to load sample dataset. 
 
 ### Source code
 ```
@@ -24,10 +24,10 @@ For this case stady you only need to load sample dataset.
 Before exploring our data, few considerations may be taken into account: as omics datasets are often obtained from mass spectrometry techniques, such as proteome and metabolome, some values can be missed, or may need a global abundance scaling. To overcome these issues, the first step in our analysis is to run preprocess_omic_list function. This function will perform missing data imputation, empty columns removal and abundance balancing.
 
 ## Missing value imputation
-There are three available options: using a RandomForest algorithm, k-nearest neighbour and do not imput missing values. This argument can be provided as a vector defining the desired operation for each omic layer in the dataset. In our case study we will employ different methods to illustrate the capability of pRocessomics.
+There are three available options: using a RandomForest algorithm, k-nearest neighbor and do not imput missing values. This argument can be provided as a vector defining the desired operation for each omic layer in the dataset. In our case study, we will employ different methods to illustrate the capability of pRocessomics.
 
 ## Abundance balancing
-pRocessomics has implemented three kinds of abundance scaling: sample (relative amount of each variable within samples, as percentage; gives really small values, not easy to interpret), treatment intensity (normalized by all samples within each treatment) and average intensity (percentage multiplied for the average total intensity of samples, this is proportional to the first approach, but numbers are bigger, in "real-world" ranges, and in consequence easier to interpret). When dealing with biological samples it is very important to make sure that numerical values can be compared across samples. We must control differences due to bad sample loading, missquantification of initial amounts, etc. 
+pRocessomics has implemented three kinds of abundance scaling: sample (relative amount of each variable within samples, as percentage; gives really small values, not easy to interpret), treatment intensity (normalized by all samples within each treatment) and average intensity (percentage multiplied for the average total intensity of samples, this is proportional to the first approach, but numbers are bigger, in "real-world" ranges, and in consequence easier to interpret). When dealing with biological samples it is very important to make sure that numerical values can be compared across samples. We must control differences due to bad sample loading, miss-quantification of initial amounts, etc. 
 
 ### Source code
 ```
@@ -165,7 +165,7 @@ X356997196 "-0.02642" "±" "0.01776" "-0.07838" "±" "0.04301"
 X383149096 "-0.94231" "±" "0.01936" "0"        "±" "0"      
 X1168580   "-0.06125" "±" "0.01942" "-0.10329" "±" "0.04661"
 ```
-And also a table with mean, SD, and statisticals:
+And, also, a table with mean, SD, and statistical:
 ```
 > Univariate.list$composite$proteome[1:4,]
            Mean-2d        SD-2d     Mean-2h        SD-2h     Mean-8h        SD-8h     Mean-C         SD-C      Mean-r         SD-r      p-value   q-value  
@@ -186,7 +186,7 @@ You can export table above directly to excel file:
 ```
 
 ## Venn
-With this package we can easily draw Venn diagrams. In our example we will compare 4 experimental treatments at protein level. This function is prepare to draw plots when data have more than one treatment. As in other plots Venn analysis is a two step process. First we generate Venn object, and then we plot and export it
+With this package, we can easily draw Venn diagrams. In our example we will compare 4 experimental treatments at protein level. This function is prepare to draw plots when data have more than one treatment. As in other plots Venn analysis is a two step process. First, we generate Venn object, and then we plot and export it
 ```
 # Generation of Venn object
 > uv_venn_proteins <- Venn_group(datalist = my.preprocessed.list,initialrow = 4,initialcolumn = 2,treatment1col = 1,treatment = 1,omiclevel = "proteome")
@@ -202,7 +202,7 @@ This is the plot that we created:
 <img src="https://github.com/Valledor/pRocessomics/blob/master/img/vennplot.png" width="500" align="middle" alt="Processomics Venn plot">
 
 ## Mapman clustering
-If mapman annotations are available, we can take advantage and get descriptive statistics and classifications considering functional groups. First of all we need to define a mapman group. We can define multiple parameters here in order to group variables, treatments... please have a deeper look onto documentation.
+If mapman annotations are available, we can take advantage and get descriptive statistics and classifications considering functional groups. First of all, we need to define a mapman group. Multiple parameters can be established here in order to group variables, treatments... please, have a deeper look onto documentation.
 ```
 > uvmapman <- mapman_group(my.preprocessed.list,UVdataset_ids,initialrow = 1,initialcolumn = 2,treatment1col = 1,omiclevel = "proteome")
 ```

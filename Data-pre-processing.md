@@ -1,6 +1,6 @@
 If you have imported your data with our wizard, you should have your list containing the omic level(s) of your dataset. The class of this object is `pRoDS` (pRocessomicsDataSet). Pre-processing wizard will recognize all objects with class `pRoDS`automatically, and ask you for selecting one of these objects for further processing. If you have imported your dataset manually, please give this class to your dataset (`> class(yourdataset) <- "pRoDS"`), you should answer some questions about your data structure before starting.
 
-Now its time to start preprocessing wizard. You can use this function as it is or provide one argument, the name of the output object.
+Now it is time to start preprocessing wizard. You can use this function as it is or provide one argument, the name of the output object.
 
 ```
 > preprocess_wizard()
@@ -46,13 +46,13 @@ so once we start with algebraic operations NAs can be propagated all
 along your dataset, masking your results. To avoid it, we are going
 to convert them in numerical values.
 
-The first decission to be made is if you want to perform a missing
+The first decision to be made is if you want to perform a missing
 value imputation or switch all NAs to 0.
 
-Imputation is a mathematical approach to systematically assing figures
+Imputation is a mathematical approach to systematically assign figures
 to missing values. These methods try to look for variables that behave
 similarly to those who have missing values, and employ their behaviors
-to provide an accurate stimation of the missing value. Not all missing
+to provide an accurate estimation of the missing value. Not all missing
 values will be imputed, they will need to satisfy some rules that will
 be later defined.
 Do you want to perform imputation (yes) or transform all your missing data into 0s? (no) (Yes/no/cancel) 
@@ -76,12 +76,12 @@ in consequence we recommend the imputation of a maximum of 1 value(s).
 which corresponds to a 0.34 threshold.
 Press [enter] to accept this suggesion or introduce your threshold value [0:1] and press [enter]: 
 ```
-As a general rule you should never impute a value if more than 20% (0.2 threshold) of the variable values are missing in its corresponding treatment. However if you have three or four replicates, results are more reliable with imputation than w/o imputation, so this threshold can be increased up to 0.34.
+As a general rule, you should never impute a value if more than 20 % (0.2 threshold) of the variable values are missing in its corresponding treatment. However, if you have three or four replicates, results are more reliable with imputation than w/o imputation, so this threshold can be increased up to 0.34.
 
 ```
 Now you need to define which imputation method do you want
 to use. pRocessomics provides K-Nearest-Neighbour (KNN) and
-Random Forests (RF). We recommend to use RF, but in doubt
+Random Forests (RF). We recommend using RF, but in doubt
 please check XXXXX for more information. Now introduce the
 number of the method of your choice and press [enter]:
 1: RF
@@ -92,10 +92,10 @@ Selection: 1
 Now you need to choose which algorithm you want to use for imputation. In pRocessomics we have implemented RF and KNN, RF is slightly superior to KNN but both give good results, please have a look to our [webpage with statistical concepts](/Biostatistical-concepts-for-dummies). 
 
 ```
-Finally it is time to decide if you want to balance your data. This
+Finally, it is time to decide if you want to balance your data. This
 is important for allowing an adequate comparison between samples and
 to prevent biases related to loading different amount of sample, etc.
-Here you have four possibilites: doing nothing and kept data as it is
+Here you have four possibilities: doing nothing and kept data as it is
 (none), sample centric balancing - percentage (sample),
 percentage multiplied by average sample abundance/intensity (AvgIntensity)
 percentage multiplied by average of samples within treatment
@@ -112,7 +112,7 @@ Selection: 3
 It is important to normalize abundances of your variables, in order to correct some biases related to unequal loading of sample. Sample centric (sample) and Average Intensity (AvgIntensity) are the most frequent approaches to balance abundances.  Please have a look to our [webpage with statistical concepts](/Biostatistical-concepts-for-dummies) if you have any doubts. 
 
 ```
-Select which omic levels you want to process with this settings:
+Select which omic levels you want to process with these settings:
 
 1:   proteome
 2:   metabolome
@@ -124,7 +124,7 @@ Enter one or more numbers separated by spaces, or an empty line to cancel
 
 Do you want to employ parallel computing to speed up processing? (Yes/no/cancel) Yes
 ```
-As we said above, imputation and abundance balancing is generally applied only to omic datasets. **You can preprocess _n_ levels of your dataset with some settings and later repeat the process with different settings and omic levels**. So you can use this wizard over one omic level, then apply the wizard over resulting file and process other dataset, and so on.
+As we said above, imputation and abundance balancing is generally applied only to omic datasets. **You can preprocess _n_ levels of your dataset with some settings and later repeat the process with different settings and omic levels**. So you can use this wizard over one omic level, then apply the wizard over resulting file and process another dataset, and so on.
 Furthermore you can choose if you want to use parallel computing or not for speeding things up.
 
 Now you get some verbosity explaining the different steps of preprocessing:
@@ -196,7 +196,7 @@ Job finished!
 Since we didn't pass any argument to preproces_wizard() the preprocessed dataset were created in global environment with the name `uvdataset_preprocessed`. This object will have the same levels than uvdataset, but only proteome and metabolome were processed. Please check package man page of `preprocess_omic_list` for more information
 
 
-If you don't like this wizards, with so many text, questions and answers, you can always employ core function directly from command line:
+If you don't like these wizards, with so many text, questions and answers, you can always employ core function directly from command line:
 ```
 mypreprocesseddata <- preprocess_omic_list(datalist, initialrow=1, initialcolumn=3, treatment1col=1, treatment2col=2,
 treatment=1, combinetreatments=NULL, imputation=NULL, abdbal=NULL, threshold=0.25, k=3, parallel=FALSE)

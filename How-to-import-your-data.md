@@ -26,7 +26,7 @@ Below you will find a small portion of your dataset so you can easily
 check which is your starting row, starting column, and treatment
 columns.
           Col 1     Col 2             Col 3             Col 4             Col 5
-         Sample Treatment           6093823         205829383         383167485
+         Sample Treatment          X6093823        X205829383        X383167485
 Row 1 Control-1         C 0.330974271602681 0.551627114553486 0.288355529976485
 Row 2 Control-2         C 0.298562088023843  0.39808278403179 0.346822251800819
 Row 3 Control-3         C  0.24035928562732 0.437014137187948 0.304592017565927
@@ -37,7 +37,6 @@ Enter the number of the column with the first treatment and press [enter]: 2
 Enter the number of the column with the second treatment and press [enter] (optional, press [enter] if you only have one treatment/level): 
 Enter the number of the column with the first variable (numerical, not treatment) and press [enter]:  3
 Enter the number of the row with the first case (individual) and press [enter]: 1
-
 
 Removing empty columns.
 
@@ -63,7 +62,7 @@ pRocessomics can also import custom annotations, but please be sure you have at 
 * [Download Pinus UV stress response dataset annotations](https://github.com/Valledor/pRocessomics/raw/master/datasets/mercator.results_uvdataset.xlsx) (Pascual et al. 2017. Molecular & Cellular Proteomics 16 (3), 485-501)
 * [Download Nitrogen deprivation dataset annotations](https://github.com/Valledor/pRocessomics/raw/master/datasets/mercator.results_ndataset.txt) (Valledor et al. 2014. Biotechnology for biofuels 7 (1), 171)
 
-If you execute `importannotation` you will enter a verbose mode. For this example we will use mercator.results_ndataset:
+If you execute `importannotation` you will enter a verbose mode. For this example we will use mercator.results_uvdataset:
 ```
 > importannotation()
 #########################################################################################
@@ -91,7 +90,9 @@ Selection: 1
 Please select file with annotations from the following window (note that new window can be opened behind this window).
 
 Press [enter] to continue
-
+```
+pRocessomics automatically reads enviroment and suggest you a list of datasets which probably are the source for the annotations file you are uploading. If this is true, you only need to select the name of the dataset, else you can give the name you want selecting "none of the above". You can always change annotation names.
+```
 We have detected the following dataset(s) in current environment.Please enter the number of the dataset matching these annotations and press[enter]:
 
 1: mydataset

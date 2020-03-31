@@ -111,7 +111,22 @@ Selection: 2
 Annotations will be now filtered. All unnecesary entries will be removed, keeping only those entries corresponding to variables present in the dataset
 Press [enter] to continue
 
-Please note that "mydataset_annot" has been saved in your global R enviroment
+We have detected 44 duplicated cases in your annotation table
+```
+As you can see above, there are 44 duplicities in our dataset. This mean that you have more than one annotation per variable. You can choose either keep all annotations or select which annotation is the best. This selection is performed case by case, so maybe it is not very useful if the number of duplicates is high. In this case, if you want to keep only one annotation per variable, we recommend preprocessing your annotations file prior to importing.
+```
+Do you want to manually choose each annotation (yes) or keep duplicates (no)? (Yes/no/cancel) n
+1: Yes
+2: No
+
+Selection: 2
+keeping duplicates
+
+Please note that "mydataset_annot" has been saved in global enviroment
+
+```
+You can now export the curated annotations to an Excel file.
+```
 
 Do you want to export the filtered annotations?
 
@@ -119,33 +134,6 @@ Do you want to export the filtered annotations?
 2: No
 
 Selection: 2
-
-Job finished!
-
-
-
-A file produced by Mercator was detected. Starting parsing process
-We have detected 918 duplicated cases in your annotation table
-Do you want to manually choose each annotation (yes) or keep duplicates (no)? (Yes/no/cancel)
-```
-As you can see above, there are 918 duplicities in our dataset. Here we can choose to keep all annotations, or select which annotation we want to keep, case per case (not very useful if the number of duplicates is high).
-```
-Do you want to manually choose each annotation (yes) or keep duplicates (no)? (Yes/no/cancel) n
-```
-If you have previously imported a dataset using importfromexcel, annotation file will be filtered, keeping only those accessions that will be later employed. This will reduce disk use and speed up things. If you don't want to do this is OK. Select "none of the above" and you'll be asked to introduce a name for the annotation object. This object will be obviously unfiltered.
-```
-We have detected the following datasets available.
-Please enter the number of the dataset matching these
-annotations and press [enter]:
-1: mydataset
-2: none of the above
-
-Selection: 1
-
-Annotations were automatically named as  mydataset_annot 
-
-Annotations will be now filtered, keeping only those entries present in the dataset
-Press [enter] to continue
 
 Job finished!
 ```

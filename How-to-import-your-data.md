@@ -6,7 +6,7 @@ In this page, you will learn how to import your datasets and your annotations fi
 The first problem that new users face when using bioinformatic tools is introducing their data in the script/program/... To ease this problem pRocessomics has a built-in function to import data directly from an excel file. This function is called **importfromexcel**. This function creates a dataset list to be further used in pRocessomics, and also perform some initial quality and consistency checks. If data is not OK it will give the user some hints to correct it.
 
 The best/quickest approach to prepare your data to be used in pRocessomics is download a template or an example file and prepare your data in the same way. 
-* [Download template file](./datasets/datasettemplate.xlsx)
+* [Download template file](https://github.com/Valledor/pRocessomics/datasets/datasettemplate.xlsx)
 * [Download Pinus UV stress response dataset](/datasets/uvdataset.xlsx) (Pascual et al. 2017. Molecular & Cellular Proteomics 16 (3), 485-501)
 * [Download Nitrogen deprivation dataset](/datasets/ndataset.xlsx) (Valledor et al. 2014. Biotechnology for biofuels 7 (1), 171)
 

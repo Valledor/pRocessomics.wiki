@@ -10,7 +10,7 @@ This document started as internal draft and now we are documenting everything in
    + [Case study 1](https://github.com/Valledor/pRocessomics/wiki/Case-Study-1:-UV-stress-response-in-Pinus-radiata): Response to UV light in _Pinus radiata_
    + Case study 2: Nitrogen deprivation in _Chlamydomonas reinhardtii_
 * [Preparing and importing your data and annotations](https://github.com/Valledor/pRocessomics/wiki/How-to-import-your-data)
-* Pre-processing your data
+* [Pre-processing your data] (https://github.com/Valledor/pRocessomics/wiki/Pre-processing-your-data)
 * Basic workflow of pRocessomics
 * Exporting your data
 * Statistical advisor

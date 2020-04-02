@@ -16,6 +16,15 @@ Within pRocessomics you can apply either k-Nearest Neighbor (KNN) or Random Fore
 * KNN. In this method, k neighbors are chosen based on some distance measure and their average is used as an imputation estimation. Once the first variable is imputed, distances are re-calculated until all variables are imputed. `- CITA`
 * RF. This approach is a machine learning technique that uses bootstrap aggregation of multiple regression trees. These trees are combined to produce accurate predictions.  `reescribirmejor-CITA`
 
+## Pre-filtering of data, variable consistency
+It is clear that a variable which has significant figures in all replicates of an experiment should be considered in further analyses. But, what happens with a variable with 4 significant values out of 50 samples? Is this a variable to be considered? Can this variable introduce noise?
+With pre-filtering you can establish a consistency criterion. Consistency means that a variable is present in, at least all replicates of one treatment, or in a proportion of the total measurements. This proportion should be defined by the researcher, but in our experience it should be never below 20%.
+
+## Abundance balancing
+\n\n Finally it is time to decide if you want to balance your data. You can perform no-balancing (none), sample-centric (Sample), sample-average (AvgIntensity), or treatment-average intensity (TreatAvgIntensity) balancing. Usually you will use Sample (each variable value is represented as parts per unit considering total sample abundance) or AvgIntensity (Sample-centric multiplied by samples average intensity. Gives more realistic values). Please check 'https://github.com/Valledor/pRocessomics/wiki/Pre-processing-your-data' for 
+further information. 
+
+
 ## Using the wizards
 ### preprocess_wizard()
 Below we will show a typical session of this wizard. We will continue processing the data imported in our previous tutorial [How to import your data](https://github.com/Valledor/pRocessomics/wiki/How-to-import-your-data):

@@ -15,6 +15,7 @@ pRocessomics is a simple but feature-rich pipeline for the statistical process o
 * [Heatmapping variables, treatments and functional groups](heatmaps-and-mapman)
 * [Multivariate analyses: PCA, ICA, DA](multivariate)
 * [Integrative analyses: PLS, DIABLO, MCOA. Interaction networks](integrative-and-interaction-networks)
+* [Customizing graphical outputs](Customizing-graphical-outputs)
 * Learn by doing:
    + [Case study 1](https://github.com/Valledor/pRocessomics/wiki/Case-Study-1:-UV-stress-response-in-Pinus-radiata): Response to UV light in _Pinus radiata_
    + Case study 2: Nitrogen deprivation in _Chlamydomonas reinhardtii_

@@ -4,15 +4,18 @@ pRocessomics is a simple but feature-rich pipeline for the statistical process o
 ***
 **WARNING** This document started as internal draft and now we are documenting everything in our package and also developing case studies. In consequence, sections might not be clear, bugs are expected, and a lot of features will be soon introduced.
 
-**FIRST VERSION OF PROCESSOMICS WILL BE RELEASED SOON. PLEASE STAY TUNED**
+**:fire:FIRST OPEN BETA OF PROCESSOMICS WILL BE RELEASED SOON:fire:**
+
+**Please stay tuned. In the meantime you can browse the wiki to see package capabilities and functions.**
+
 ***
 ## Index:
 * [pRocessomics overview and basic workflow](Basic-worflow-of-pRocessomics)
 * [Importing datasets to pRoteomics](How-to-import-your-data)
 * [Pre-processing datasets](Pre-processing-your-data)
-* [Descriptives and Univariate analyses](Univariate-analyses)
+* [Descriptives and Univariate analyses](Univariate_analyses)
 * [Qualitative analyses and Venn plots](venn)
-* [Heatmapping variables, treatments and functional groups](heatmaps-and-mapman)
+* [Heatmaps and clustering. Functional groups](heatmaps-and-mapman)
 * [Multivariate analyses: PCA, ICA, DA](multivariate)
 * [Integrative analyses: PLS, DIABLO, MCOA. Interaction networks](integrative-and-interaction-networks)
 * [Customizing graphical outputs](Customizing-graphical-outputs)

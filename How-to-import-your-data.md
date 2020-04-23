@@ -1,3 +1,4 @@
+## Introduction
 pRocessomics is intended to work with massive data from label-free proteomic (generated employing MaxQuant, ProteomeDiscoverer, ...), metabolomic (mzMine, Progenesis, ...), transcriptome (NGS, qPCR), physiology and phenotype datasets. At this moment pRocessomics will only handle numerical (continuous) variables, being unable to process categorical.
 
 In this page, you will learn how to import your datasets and your annotations files (optional).
@@ -138,4 +139,3 @@ Selection: 2
 
 Job finished!
 ```
-

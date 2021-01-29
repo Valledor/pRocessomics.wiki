@@ -1,5 +1,5 @@
 # First step
-Download and install this package from repository
+Download and install this package from repository.
 
 # Data import
 Already attached dataset is a list class object and contains four omic layers: proteome, metabolome, gene expression and, physiology. This dataset comes from an adaptive study of _Pinus radiata_ upon UV stress (Pascual et al., 2016).

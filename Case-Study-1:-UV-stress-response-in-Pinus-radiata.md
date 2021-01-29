@@ -1,9 +1,8 @@
 # First step
-Download and install this package from repository.
+Download and install this package from the repository.
 
 # Data import
-Already attached dataset is a list class object and contains four omic layers: proteome, metabolome, gene expression and, physiology. This dataset comes from an adaptive study of _Pinus radiata_ upon UV stress (Pascual et al., 2016).
-Please note all listed omic layers are named and follow the same main structure, the treatment column is always located at the same position and also do the numeric data (columns & rows).
+The already attached dataset is a list class object and contains four omic layers: proteome, metabolome, gene expression and, physiology. This dataset comes from an adaptive study of *Pinus radiata* upon UV stress (**Pascual et al., 2016**). Please note all listed omic layers are named and follow the same main structure, the treatment column is always located at the same position, and also do the numeric data (columns & rows).
 
 **Having an adequate data structure is required for working with pRocessomics**. If you overcome this obstacle, the use of this package will be very simple.
 

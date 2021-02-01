@@ -260,6 +260,106 @@ greener the better!
 
 You can see, that our data don´t acquire a normal distribution with data transformation. It is because the imported data is transformed data, so we continue the analysis with `my.preprocessed.list`. 
 
+## ANOVA
+Now, we have imputed, balance and, transform our data, we can explore our data. Following a classic approach, we will perform an ANOVA test followed by Tukey HSD post hoc. We will employ irradiation time (column 1) as a variable to define the different treatments. q-values will be also estimated.
 
+**Source code**
+```
+univariate.list <- univariate(
+  datalist = my.preprocessed.list,
+  initialrow = 1,
+  initialcolumn = 2,
+  treatment1col = 1,
+  treatment2col = NULL,
+  treatment = 1,
+  parametric = TRUE,
+  posthoc = TRUE,
+  FDR = TRUE,
+  round = 5
+)
+```
+The output of this test will be a list, containing original values, the average per treatment, SD per treatment, p and q values. Results can be easily printed on screen or exported into Excel file, i.e. ANOVA p and q values, and also Tukey's for all pairs comparisons for the six first proteins in our dataset:
+```
+print(univariate.list$pvalue$proteome[1:6,1:6])
+
+        X6093823 X205829383 X383167485 X356997196 X383149096 X1168580
+p-value  0.01769    0.07947    0.00002    0.00003      0e+00  0.00000
+q-value  0.02306    0.08922    0.00004    0.00006      0e+00  0.00000
+2h-C     0.77030    0.67532    0.00624    0.36817      0e+00  0.36374
+8h-C     0.99972    0.88499    0.99487    0.00295      5e-05  0.00131
+2d-C     0.99048    0.93899    0.00004    0.99998      2e-05  1.00000
+r-C      0.02115    0.47207    0.75828    0.00434      0e+00  0.00028
+```
+Table with mean ± SD values is also generated:
+```
+print(univariate.list$meansd$proteome[1:6,1:6])
+
+            Mean.C  X.    SD.C Mean.2h X..1   SD.2h
+X6093823   0.28668  ±  0.04116 0.35911   ±  0.09626
+X205829383 0.45630  ±  0.06534 0.41237   ±  0.01717
+X383167485 0.31072  ±  0.03779 0.14370   ±  0.00598
+X356997196 0.94871  ±  0.04699 0.83869   ±  0.08564
+X383149096 0.24694  ±  0.03536 0.00000   ±  0.00000
+X1168580   0.87167  ±  0.01722 0.79243   ±  0.08841
+```
+And, a table with mean, SD, p-value, and q-value:
+```
+univariate.list$composite$proteome[1:4,]
+
+            Mean.C  X.    SD.C Mean.2h X..1   SD.2h Mean.8h X..2   SD.8h Mean.2d X..3   SD.2d
+X6093823   0.28668  ±  0.04116 0.35911   ±  0.09626 0.29785   ±  0.00953 0.31445   ±  0.04984
+X205829383 0.45630  ±  0.06534 0.41237   ±  0.01717 0.42630   ±  0.01685 0.43167   ±  0.02402
+X383167485 0.31072  ±  0.03779 0.14370   ±  0.00598 0.29712   ±  0.01175 0.00000   ±  0.00000
+X356997196 0.94871  ±  0.04699 0.83869   ±  0.08564 0.65149   ±  0.01907 0.94347   ±  0.04043
+            Mean.r X..4    SD.r p-value q-value    2h-C    8h-C    2d-C     r-C   8h-2h   2d-2h
+X6093823   0.52589   ±  0.12440 0.01769 0.02306 0.77030 0.99972 0.99048 0.02115 0.85619 0.94751
+X205829383 0.51226   ±  0.05145 0.07947 0.08922 0.67532 0.88499 0.93899 0.47207 0.99211 0.97378
+X383167485 0.26813   ±  0.08970 0.00002 0.00004 0.00624 0.99487 0.00004 0.75828 0.01097 0.01654
+X356997196 1.23029   ±  0.11473 0.00003 0.00006 0.36817 0.00295 0.99998 0.00434 0.05231 0.41123
+              r-2h   2d-8h    r-8h    r-2d
+X6093823   0.12720 0.99868 0.02791 0.04223
+X205829383 0.07318 0.99981 0.13944 0.17730
+X383167485 0.03792 0.00007 0.92216 0.00016
+X356997196 0.00034 0.00335 0.00001 0.00381
+```
+If we want to see the our data statistical distribution, we can plot histograms:
+
+**Source code**
+```
+histogram.plot <- univariate_plot(
+  univarobject = univariate.list, 
+  plottype = "histogram",
+  annotatefile = NULL,
+  savetofile = TRUE, 
+  filename = NULL
+)
+```
+![](https://github.com/Valledor/pRocessomics/blob/master/img/11.case1_histogram_plots.png)
+![](11.case1_histogram_plots.png)
+
+... or distribution plots: 
+
+**Source code**
+```
+distribution.plot <- univariate_plot(
+  univarobject = univariate.list, 
+  plottype = "distribution",
+  annotatefile = NULL,
+  savetofile = TRUE, 
+  filename = NULL
+)
+```
+![](https://github.com/Valledor/pRocessomics/blob/master/img/11.case1_distribution_plots.png)
+![](11.case1_distribution_plots.png)
+
+Moreover, we can export previous tables directly to Excel file:
+
+**Source code**
+```
+export_table(
+  univariate.list,
+  "univariate.xlsx"
+)
+```
 ...work in progress...
 please check back soon!

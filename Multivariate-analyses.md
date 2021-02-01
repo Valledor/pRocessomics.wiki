@@ -11,3 +11,15 @@ The multivariate methods can be divided into two main groups (supervised and non
 + **da_analysis_wizard()** will guide you during the sPLS-DA analysis that will help you to classify your samples into known classes or to know how informative are your data (proteins, transcripts, metabolites, ...) for the previous classification. And, such as the PCA, this analysis will help you to select the variables that promote the sample grouping.
 
 :question: Algún modo de explicarlo mejor??
+
+### Principal Component Analysis (PCA)
+
+PCA, as we said before, is an **unsupervised method** which objective is clustering and dimension reduction. PCA projects the data into a new coordinate system such that most of the data variance lies in the first few principal components (PCs). If you want to identify the patterns in your omic level (your samples cluster according to their biological conditions or experimental treatment) or detect experimental bias, PCA is the most commonly used.
+
+The results of PCA are usually discussed in terms of scores and loadings (see the figure below). The scores represent the original data in the new coordinate system, and the loadings are the weights applied to the original data during the projection process.
+
+![](https://github.com/Valledor/pRocessomics/blob/master/img/8.pca_scores_loadings.png)
+![](8.pca_scores_loadings.png)
+
+
+

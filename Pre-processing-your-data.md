@@ -632,6 +632,7 @@ my.selectedfeatures <- featureselection(
   abovebelow = "Below"
 )
 ```
+**Expected output**
 ```
 FEATURE SELECTION
 

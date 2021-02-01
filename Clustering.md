@@ -363,8 +363,10 @@ Session log, 200421_0012_MapmanLog.txt has been saved in your working directory:
 ### kmeans_analysis() and kmeans_plot()
 
 K-means clustering can be obtained in pRocessomics via the function `kmeans_analysis()` as displayed below:
-```
+
 **Source code**
+```
+
 kmeans <- kmeans_analysis(
   datalist = uvdataset_preprocessed,
   annotation = NULL,
@@ -394,7 +396,8 @@ Arguments:
   * column scaling expressed as decimal <- 3 
   * row scaling expressed as decimal <- 4
 * `clusters` Vector (length 2) indicating the maximum and the minimum number of clusters to test.
-* `show.elbow.plot`	Boolean indicating whether elbow plot is desired to be displayed.
+* `show.elbow.plot` Boolean indicating whether elbow plot is desired to be displayed.
+
 
 **Source code**
 ```
@@ -475,6 +478,7 @@ export_table(
 ```
 
 If you want to plot the MapMan group results (mapman_group object), `mapman_plot()` function can be used. In pRocessomics, there are available several plots (barplot, pie charts and heatmaps).
+
 **Source code**
 ```
 # Functional categories bar plot

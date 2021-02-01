@@ -118,7 +118,7 @@ myvenn_analysis <- Venn_analysis(
     threshold = 3
 )
 ```
-
+**Expected output**
 ```
 Out of  1357 initial variables,  0 have been found to be empty and dropped from the analysis
  114 variables have been removed from the analysis, as were not in at least of 3 replicates in any treatment.

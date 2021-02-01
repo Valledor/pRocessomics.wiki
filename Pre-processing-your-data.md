@@ -58,6 +58,11 @@ Sometimes you will need to reduce the noise in your system, removing those varia
 pRocessomics is very flexible, after setting a threshold you can keep those variables above or below the the established threshold.
 
 ## Using the wizards
+If you have imported your data with our wizard, you should have your list containing the omic level(s) of your dataset. The class of this object is `pRoDS` (pRocessomicsDataSet). 
+
+Pre-processing wizard will recognize all objects with class `pRoDS` automatically, and ask you for selecting one of these objects for further processing. If you have imported your dataset manually, please give this class to your dataset (`class(yourdataset) <- "pRoDS")`, you should answer some questions about your data structure before starting.
+
+Now, it is time to start preprocessing wizard (`preprocess_wizard`). You can use this function as it is or provide one argument, the name of the output object.
 ### preprocess_wizard()
 Below we will show a typical session of this wizard. We will continue processing the data imported in our previous tutorial [How to import your data](https://github.com/Valledor/pRocessomics/wiki/How-to-import-your-data). In the first stage of the wizard you should decide either you want to perform imputation, pre-filtering, etc. and the different thresholds you want to apply. In some cases the wizard will suggest you some thresholds:
 ```
@@ -91,7 +96,9 @@ Selection: 1
 You have selected mydataset dataset. This dataset has the following omic levels:
 
 proteome metabolome geneexpression physiology
-
+```
+If the settings file of your dataset is not available in R global environment, you will be asked to answer some questions, in a similar way to `importfromexcel()`.
+```
 We have detected information about previous import.
 
 Initialrow:  1
@@ -102,7 +109,7 @@ Treatment2: NA
 Press [enter] to continue...
 
 ```
-The first question you should answer is if you want to perform data imputation or not. If you are not familiar with data imputation please have a look at our webpage with statistical concepts. As a thumb rule, we recommend performing data imputation for all omic levels, since these methodologies are prone to produce missing values. In general, we cannot recommend imputing values in qPCR, physiological, and biochemical data without a good understanding of how these missing values were generated.
+The first question you should answer is if you want to perform data imputation or not. If you are not familiar with data imputation please have a look at our [webpage with statistical concepts](/Biostatistical-concepts-for-dummies). As a thumb rule, we recommend performing data imputation for all omic levels, since these methodologies are prone to produce missing values. In general, we cannot recommend imputing values in qPCR, physiological, and biochemical data without a good understanding of how these missing values were generated.
 
 As a general rule, you should never impute a value if more than 20% (0.2 threshold) of the variable values are missing in its corresponding treatment. However, if you have three or four replicates, results are more reliable with imputation than w/o imputation, so this threshold can be increased up to 0.34.
 ```
@@ -162,7 +169,9 @@ later analyses. If you prefer to keep your dataset as it is select No.
 2: No
 
 Selection: 1
-
+```
+Now you need to choose which algorithm you want to use for imputation. In pRocessomics we have implemented RF and KNN, RF is slightly superior to KNN but both give good results, please have a look at our [webpage with statistical concepts](/Biostatistical-concepts-for-dummies). 
+```
 Now you have to establish the consistency threshold. This is the minimum proportion of
 significant values to satisfy consistency (e.g. threshold = 0.2 will drop out variables
 present in less than 20% of the cases). Note that qualitative variables (those present in
@@ -189,8 +198,7 @@ Please select which balancing method you want to apply
 
 Selection: 3
 ```
-After establishing all the settings, you must decide which omic levels you want to process with this settings. As we said above, imputation and abundance balancing is generally applied only to omic datasets. 
-You can preprocess n levels of your dataset with some settings and later repeat the process with different settings and omic levels. Non-selected datasets will be provided unmodified in the output object, so you can always reprocess them.
+After establishing all the settings, you must decide which omic levels you want to process with these settings. As we said above, imputation and abundance balancing is generally applied only to omic datasets. **You can preprocess n levels of your dataset with some settings and later repeat the process with different settings and omic levels**. Non-selected datasets will be provided unmodified in the output object, so you can always reprocess them.
 
 Probably you don't want to pre-process all of your datasets with the same parameters. In this case, first run the wizard with "X" settings for preprocessing selected datasets, and then reprocess the preprocessed file with "Y" settings for processing the rest of the datasets.
 Non-selected datasets will be provided unmodified in the output object, so you can always reprocess them.

@@ -1,0 +1,185 @@
+## Introduction
+There are other visualization techniques to obtain an intuitive overview of the data values. K-means and Mapman group functions allow you to reorganize and group the variables reducing the complexity of the omics data. Thus, you can detect which variables (transcripts, proteins, or metabolites) have a similar behavior or which are the trend of the different pathways or functional groups across time series or treatments.
+
+pRocessomics allow you to achieve variable clusterings by two different strategies (K-means and functional classification (Mapman-based or Custom classification)). The employed functional classification by pRocessomics is MapMan-based annotation by Mercator or the custom classification imported by the user ([Importing annotations]()). 
+
+Each clustering strategy has its own wizard which guides you to obtain the different interactive visualization plots and tables.
++ **kmeans_wizard()** will guide you during the determination of the number of clusters into which the variables may be clustered.
++ **mapman_wizard()**  will guide you during the development of the analyze the functional groups' trends.
+### K-means 
+k-means clustering is a method that aims to partition the different variables into k clusters in which each variable belongs to the cluster with the nearest mean, serving as a model of the cluster.
+
+![](https://github.com/Valledor/pRocessomics/blob/master/img/7.kmeans_proteome.png)
+![](7.kmeans_proteome.png)
+
+Plots and related tables can be exported at the moment using the wizard, or later employing `export_plot()` and `export_table()`. A typical wizard session is illustrated at the bottom of this page.
+
+### Functional classification - MapMan
+
+Mercator is an online tool to assign functional annotation to transcripts and protein sequences. This tool groups the variables in different plant functional categories, called BINs.
+
+You only need a dataset, in form of a processed omic list (POL)  and MapMan-based annotations. Getting these annotations is quite easy, you only need to upload your sequences to [Mercator tool](https://plabipd.de/portal/mercator-sequence-annotation).
+
+The wizard allows you to simply analyze your data individually or grouped by treatments. In this case, you can also perform statistics for defining which functional bins were up- or down-regulated during your assay. You will be able to plot data in form of pie or bar plots, which are interactive (you can zoom in and out), and heatmaps (see image below).
+
+![](https://github.com/Valledor/pRocessomics/blob/master/img/7.mapman.png)
+![](7.mapman.png)
+Plots and related tables can be exported at the moment using the wizard, or later employing `export_plot()` and `export_table()`. Typical wizard session is illustrated at the [bottom of this page](###-mapman_wizard()).
+
+## Using the wizards
+
+### kmeans_wizard() 
+```
+kmeans_wizard() 
+```
+```
+################################################################
+#       Welcome to pRocessomics K means analysis Wizard       #
+################################################################
+
+This wizard is aimed to guide you for performing a k-means 
+analysis
+
+Please note that this module will only work if you have 
+preprocessed your data with preprocess_wizard or 
+preprocess_omic_list functions.
+
+
+If you have preprocessed the data by yourself please change the
+class of your data list to 'POL' before proceeding. But do 
+it at your own risk, since no data structure and quality check 
+will be performed. We strongly recommend using pRocessomics 
+import, annotation, preprocess, filter, and transform 
+functions.
+
+
+
+Press [enter] to continue...
+```
+As the other wizard, it is going to appear a dialogue indicating the available datasets. 
+```
+We have detected the following datasets available. Please enter the number of the 
+dataset do you want to transform and press [enter]. If your dataset is not listed please 
+exit pressing [esc] and re-import your data.
+
+1: my.preprocessed.list
+
+Selection: 1
+```
+Once you selected the dataset, the wizard´s dialogue is going to indicate your dataset characteristics.
+```
+You have selected my.preprocessed.list dataset. This dataset has the following omic levels:
+
+proteome metabolome geneexpression physiology
+Importing dataset settings from global environment
+
+Initialrow: 1 	Treatment1 column:  1 	Treatment2: NA 	Initialcolumn:  2
+
+Selected Treatment: 1
+
+Do you agree to employ these dataset settings?
+
+1: Yes
+2: No
+
+Selection: 1
+```
+Then, you will ask about your treatment group's organization.
+```
+Please select which treatment you want to use for splitting your data.
+
+
+1: Treatment 1
+2: Treatment 2
+3: Combination of Treatments 1 and 2
+
+Selection: 3
+```
+Afterward, you will be asked about the scaling methods for k-means analysis.  You have different options (scaling but not centering, scaling and centering, column scaling expressed as decimal, and row scaling expressed as decimal).
+```
+K-means clustering is a simple unsupervised learning algorithm that is used to cluster 
+variables that follow the same pattern all across the treatments.
+
+It follows a simple procedure of classifying a dataset into a number of clusters defined 
+by the letter k (K-means), which will be fixed later.
+
+All the variables will be then sorted according to the nearest behavior pattern.
+
+To ease the clustering, variables should be scaled first, since in this kind of analysis 
+is focused on general patterns and not on absolute values.
+
+Available scaling methods for k means analysis are:
+
+scaling but not centering 
+scaling and centering 
+column scaling expressed as decimal 
+row scaling expressed as decimal
+Your omic list contains 4 datasets:
+proteome metabolome geneexpression physiology
+1:   scaling and NOT centering
+2:   scaling and centering
+3:   column scaling as dec
+4:   row scaling as dec
+
+Enter one or more numbers separated by spaces, or an empty line to cancel
+1: 2 
+```
+And finally, you must select the omic level to analyze.
+```
+Please select which omic levels de you want to analyze:
+
+
+1:   proteome
+2:   metabolome
+3:   geneexpression
+4:   physiology
+5:   all
+
+Enter one or more numbers separated by spaces, or an empty line to cancel
+1: 1
+```
+Following the dataset description, selection, and scaling, you should establish the optimal number of cluster.
+```
+To set the optimal number of clusters, we are going to use the elbow method.
+
+This method consist of selecting the number of clusters (x axis) where the cumulative 
+whitin-clusters sum of squares (y axis) value drops.
+
+We strongly recommend to select a range of clusters centered in the theoric optimun eg (10 
+- 15 if the optimum is in 12 clusters)
+
+Out of  1228 initial variables,  0 have been found to be empty and dropped from the analysis
+
+```
+To determine the optimal number of clusters, we have to select the value of k at the “elbow”  the point after which the cumulative 
+within-clusters sum of squares starts decreasing in a linear fashion. 
+
+![](https://github.com/Valledor/pRocessomics/blob/master/img/7.kmeans_elbow.png)
+![](7.kmeans_elbow.png)
+
+Thus for the given plot, we conclude that the optimal number of clusters for the data is 20.
+```
+Please select the maximum cluster number value
+
+20
+
+Please select the minimum cluster number value
+
+5
+
+Out of  1228 initial variables,  0 have been found to be empty and dropped from the analysis
+kmeans analysis....Done!
+
+Do you want to plot your kmeans results?
+
+Please note,  my.preprocessed.list_kmeans  has been saved in your global environment.
+<environment: R_GlobalEnv>
+```
+![](https://github.com/Valledor/pRocessomics/blob/master/img/7.kmeans_kmeansclust_proteome.png)
+![](7.kmeans_kmeansclust_proteome.png)
+
+
+
+
+
+

@@ -1,10 +1,50 @@
-## Univariate analyses: Introduction
+## Introduction
 With pRocessomics you will be able to perform parametric (t-test, ANOVA) and non-parametric (U-Mann-Whitney, Kruskal-Wallis) univariate tests calculating p-values and also FDR (q-values). Furthermore, in our `univariate_wizard()` you will find a handy tool for testing dataset parametricity using Kolmogorov and Levene tests. During the wizard, you will be able to export different plots and tables ready to publish (see below).
 
 ### Using the wizard
 Using pRocessomics wizard for doing a Venn analysis over your dataset is as simple as typing:
 ```
 univariate_wizard()
+```
+```
+#########################################################################################################
+#                          Welcome to pRocessomics Univariate Analysis Wizard                          #
+#########################################################################################################
+
+This wizard is aimed to guide you for properly analyze your datasets. Please note that this module 
+will only work if you have preprocessed your data with preprocess_wizard() or preprocess_omic_list 
+functions().Please read 'https://github.com/Valledor/pRocessomics/wiki/Univariate' before continuing.
+
+If you have preprocessed the data by yourself please change the class of your datalist to 'POL' before 
+proceeding. But do it at your own risk, no data structure and quality check will be performed. We 
+strongly recommend using pRocessomics import, annotation, preprocess and transform functions.
+
+Press [enter] to continue...
+
+
+We have detected the following datasets available. Please enter the number of the dataset do you want 
+to transform and press [enter].
+
+If your dataset is not listed please exit pressing [esc] and re-import your data.
+
+1: uvdataset_preprocessed
+
+Selection: 1
+You have selected uvdataset_preprocessed dataset. This dataset has the following omic levels:
+
+proteome metabolome geneexpression physiology
+Importing dataset settings from global environment
+
+Initialrow: 1 	Treatment1 column:  1 	Treatment2: NA 	Initialcolumn:  2
+
+Selected Treatment: 1
+
+Do you agree employing these dataset settings?
+
+1: Yes
+2: No
+
+Selection: 1
 ```
 This wizard only requires a processed omics list object, POL. Don't worry this object is created after finishing preprocessing wizard. Then you only need to carefully read screen messages and follow instructions until finishing. At the end, you will be able to export plots and tables. This wizard has several functions:
 

@@ -3,7 +3,7 @@ With pRocessomics you will be able to perform several analyses that allow the us
 
 Multivariate methods, which simultaneously take all variables into consideration, are generally considered more suitable for high-dimensional “omics” data analysis. 
 
-These methods build components that aggregate observable variables (e.g. transcript, proteins, metabolites) to summarize the source of variation in the data. Thus, reduce data dimension and help to capture and explain variation (actual information) in the data. This will be difficult with conventional statistical methods.
+These methods build components that aggregate observable variables (e.g. transcript, proteins, metabolites) to summarize the source of variation in the data. Thus, reduce data dimension and help to capture and explain variation (actual information) in the data. This would be difficult with conventional statistical methods.
 
 The multivariate methods can be divided into two main groups (supervised and non-supervised). In pRocessomics, you can apply PCA and ICA (non-supervised methods) and sPLS-DA (supervised method). Furthermore, each multivariate analysis has its own wizard which guides you to obtain the different interactive visualization plots and tables. 
 + **pca_analysis_wizard()** will guide you during the PCA analysis and will give you the necessary results to identify trends or patterns in your data. These patterns will be able to show you if there are sample clustering related to the different treatments or if there are samples with experimental bias. 

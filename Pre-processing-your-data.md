@@ -36,6 +36,7 @@ Usually you will use Sample or AvgIntensity, but in pRocessomics you can also pe
 
 ## Data transformation
 The high dynamic range in transcriptome, proteome, or metabolome, together with some artifacts related to data acquisition (i.e. strong dependency between mean and standard deviation) make necessary the transformation of data. ```cita```:question:
+
 Within pRocessomics you can perform: 
 
   + `z` Data scaling. z-transformation (z = (x – μ) / σ)

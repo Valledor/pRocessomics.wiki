@@ -22,8 +22,8 @@ Imputation is a mathematical approach to systematically assign figures to missin
 Not all missing values will be imputed, if there are not enough significant figures values should not be imputed. As a thumb rule, you should not impute more than 20% of the values. That means that for treatments with n=5 you should have 4 significant values in order to impute one missing. However, if your n is smaller you can impute one value (in practice this is better than replacing it by 0). It is important to notice that n is referred to the number of experimental replicates per treatment, and not the total of samples of your study. In the case that you have a multi-level experimental design, pRocessomics will ask you which factors do you want to employ to split your data.
 
 Within pRocessomics you can apply either **k-Nearest Neighbor** (KNN) or **Random Forests** (RF) algorithms:
-* KNN. In this method, k neighbors are chosen based on some distance measure and their average is used as an imputation estimation. Once the first variable is imputed, distances are re-calculated until all variables are imputed. `- CITA`:question:
-* RF. This approach is a machine learning technique that uses bootstrap aggregation of multiple regression trees. These trees are combined to produce accurate predictions.  `reescribirmejor-CITA`:question:
+* **KNN**. In this method, k neighbors are chosen based on some distance measure and their average is used as an imputation estimation. Once the first variable is imputed, distances are re-calculated until all variables are imputed. `- CITA`:question:
+* **RF**. This approach is a machine learning technique that uses bootstrap aggregation of multiple regression trees. These trees are combined to produce accurate predictions.  `reescribirmejor-CITA`:question:
 
 ## Pre-filtering of data, variable consistency
 It is clear that a variable which has significant figures in all replicates of an experiment should be considered in further analyses. But, what happens with a variable with 4 significant values out of 50 samples? Is this a variable to be considered? Can this variable introduce noise?
@@ -35,8 +35,18 @@ This is called Sample-centric (sample) balancing approach and, at it was demonst
 Usually you will use Sample or AvgIntensity, but in pRocessomics you can also perform TreatAvgIntensity or do nothing and keep your data as it is.
 
 ## Data transformation
-The high dynamic range in transcriptome, proteome, or metabolome, together with some artifacts related to data acquisition (i.e. strong dependency between mean and standard deviation) make necessary the transformation of data. ```cita```
-Within pRocessomics you can perform z-transformation (z = (x – μ) / σ)
+The high dynamic range in transcriptome, proteome, or metabolome, together with some artifacts related to data acquisition (i.e. strong dependency between mean and standard deviation) make necessary the transformation of data. ```cita```:question:
+Within pRocessomics you can perform: 
+
+  + `z` Data scaling. z-transformation (z = (x – μ) / σ)
+  + `z-centered` Data centering and scaling.
+  + `Log10` Logarithmic transformation. Please note negative values will yield a NaN.
+  + `Log10plus1` Log(data+1)). Please note negative values will yield a NaN.
+  + `box-cox-lambda` Box cox lambda transformation.
+  + `sqrt` Square root. Please note negative values are not allowed.
+  + `cubic` Cubic root.
+  + `arcsine` Arcsine. Please note maximum absolute value is 100.
+*What happened when the data transformation yield is NaN?* The next data analysis steps such as univariate analysis **will give you an error**.
 
 ## Feature Selection
 Sometimes you will need to reduce the noise in your system, removing those variables with very low variabilities (less dispersion). Or those values which are near detection limit and exhibit an unjustified dispersion. We included several methods in our package:
@@ -50,7 +60,7 @@ pRocessomics is very flexible, after setting a threshold you can keep those vari
 ### preprocess_wizard()
 Below we will show a typical session of this wizard. We will continue processing the data imported in our previous tutorial [How to import your data](https://github.com/Valledor/pRocessomics/wiki/How-to-import-your-data). In the first stage of the wizard you should decide either you want to perform imputation, pre-filtering, etc. and the different thresholds you want to apply. In some cases the wizard will suggest you some thresholds:
 ```
->preprocess_wizard()
+preprocess_wizard()
 
 ###########################################################################################
 #                    Welcome to pRocessomics Data Preprocessing Wizard                    #
@@ -90,7 +100,11 @@ Treatment2: NA
 
 Press [enter] to continue...
 
+```
+The first question you should answer is if you want to perform data imputation or not. If you are not familiar with data imputation please have a look at our webpage with statistical concepts. As a thumb rule, we recommend performing data imputation for all omic levels, since these methodologies are prone to produce missing values. In general, we cannot recommend imputing values in qPCR, physiological, and biochemical data without a good understanding of how these missing values were generated.
 
+As a general rule, you should never impute a value if more than 20% (0.2 threshold) of the variable values are missing in its corresponding treatment. However, if you have three or four replicates, results are more reliable with imputation than w/o imputation, so this threshold can be increased up to 0.34.
+```
 Now we are ready to start processing the dataset. The first decision to be taken is how
 you will deal with missing values (NAs). NAs indicate that this variable is not present in
 your dataset or they are artifacts that need to be corrected? You can either change NAs to
@@ -123,7 +137,9 @@ The average number of cases per treatment level is 3 , in consequence we recomme
 imputation of a maximum of 1 value(s) which corresponds to a 0.34 threshold.
 
 Press [enter] to accept suggested threshold, or introduce a value [0:1] and press [enter]:
-
+```
+Now, you need to choose which algorithm you want to use for imputation. In pRocessomics we have implemented RF and KNN, RF is slightly superior to KNN but both give good results, please have a look at our webpage with statistical concepts.
+```
 Now you need to define which imputation method do you want to use. pRocessomics provides
 K-Nearest-Neighbor (KNN) and Random Forests (RF). We recommend to use RF, but in doubt
 please check 'https://github.com/Valledor/pRocessomics/wiki' for more information.
@@ -134,8 +150,9 @@ Introduce the number of the method of your choice and press [enter]:
 2: KNN
 
 Selection: 1
-
-
+```
+Once the missing values were imputed, we recommended applying a consistency pre-filter of the variables. This way, not consistent variables will discard. Thus, deleting the "noise" that could introduce these variables.
+```
 Do you want to apply a consistency pre-filter to your data? This will discard those
 variables that are not present in a suffient number of samples and can introduce noise in
 later analyses. If you prefer to keep your dataset as it is select No.
@@ -151,8 +168,9 @@ present in less than 20% of the cases). Note that qualitative variables (those p
 all the replicates of a treatment) will NOT be discarded independently of the applied
 threshold.
 Introduce the threshold, a number between 0-1 and press [enter]: 0.2
-
-
+```
+Moreover, it is important to normalize the abundances of your variables, in order to correct some biases related to unequal loading of the sample. Sample centric (sample) and Average Intensity (AvgIntensity) are the most frequent approaches to balance abundances.
+```
 Finally it is time to decide if you want to balance your data. You can perform
 no-balancing (none), sample-centric (Sample), sample-average (AvgIntensity), or
 treatment-average intensity (TreatAvgIntensity) balancing. Usually you will use Sample
@@ -170,7 +188,10 @@ Please select which balancing method you want to apply
 
 Selection: 3
 ```
-After establishing all the settings, you must decide which omic levels you want to process with this settings. Probably you don't want to pre-process all of your datasets with the same parameters. In this case, first run the wizard with "X" settings for preprocessing selected datasets, and then reprocess the preprocessed file with "Y" settings for processing the rest of the datasets.
+After establishing all the settings, you must decide which omic levels you want to process with this settings. As we said above, imputation and abundance balancing is generally applied only to omic datasets. 
+You can preprocess n levels of your dataset with some settings and later repeat the process with different settings and omic levels. Non-selected datasets will be provided unmodified in the output object, so you can always reprocess them.
+
+Probably you don't want to pre-process all of your datasets with the same parameters. In this case, first run the wizard with "X" settings for preprocessing selected datasets, and then reprocess the preprocessed file with "Y" settings for processing the rest of the datasets.
 Non-selected datasets will be provided unmodified in the output object, so you can always reprocess them.
 ```
 Select which omic levels you want to process with this settings:
@@ -296,16 +317,30 @@ Generating and saving geneexpression table. Data was grouped.
 Done!
 Generating and saving physiology table. Data was grouped.
 Done!
-
+```
+In the working directory is going to save the .xlsx file and file that contains all the wizard dialogue and the answered questions.
+```
 myexample.xlsx has been saved in your working directory:
 C:/Users/lvall/processomics/processomics
 
 Preprocessing_Wizard: Duty Accomplished.
 Session log, 200407_2135_PreProcWzrdLog.txt has been saved in your working directory:
 C:/Users/lvall/processomics/processomics
-
 ```
-Finally all objects are saved in global environment, plus exported excel file and a log of the activity which are saved into working directory.
+If you have a previous object with the same name, the next warning is going to appear:
+```
+Warning: we found an object with the same name in global environment. Do you want 
+to rename the preprocessed dataset?
+
+1: Yes
+2: No
+
+Selection: 1
+```
+Since we didn't pass any argument to `preproces_wizard()` the preprocessed dataset was created in the global environment with the name uvdataset_preprocessed. This object will have the same levels as uvdataset, but only proteome and metabolome were processed.
+
+Finally, all objects are saved in the global environment, plus exported excel files and a log of the activity which are saved into working directory.
+
 ### transformation_wizard()
 Below we will show a typical session of this wizard. We will continue our example. In this case we will z-transform all datasets:
 ```
@@ -511,3 +546,122 @@ FeatureSelection_Wizard: Duty Accomplished.
 Session log, 200407_2148_FeatSelLog.txt has been saved in your working directory:
 C:/Users/lvall/processomics/processomics
 ```
+## Using the independent functions
+If you don't like these wizards, with so much text, questions, and answers, you can always employ core function directly from the command line:
+### preprocess_omic_list()
+**Source code**
+```
+mypreprocesseddata <- preprocess_omic_list(
+  datalist = uvdataset,
+  initialrow = 1,
+  initialcolumn = 3,
+  treatment1col = 1,
+  treatment2col = 2,
+  treatment = 1,
+  combinetreatments = NULL,
+  imputation = NULL,
+  abdbal = NULL,
+  threshold = 0.25,
+  k = 3,
+  parallel = FALSE
+)
+```
+
+Arguments:
+* `datalist` List with different omic levels. Elements in the list should be named.
+* `initialrow` First row of numeric data within datasets.
+* `initialcolumn` First column of numeric data within datasets.
+* `treatment1col` Column number in which treatment 1 is indicated.
+* `treatment2col` Column number in which treatment 2 is indicated (if applicable).
+* `treatment` 1 dataset will be split by treatment 1; 2, dataset will be split by treatment 2; 3, dataset will be split by treatments1&2
+* `imputation` Method for imputation, "RF" - Random Forests ,"KNN" - K-nearest neighbor, or "none". If NULL Random Forest methods will be employed. This can be provided as a single value or a vector with the same number of elements as the list. Each vector element can be a different imputation method or none.
+* `abdbal` Abundance balancing normalization. "sample" - sample centric approach, "AvgIntensity" - data will be processed according to a sample centric approach and then each value is multiplied by average intensity. "TreatAvgIntensity" - data is sample centric normalized and then multiplied by the average intensity of samples of specific treatments. "none" - no abundance balancing is performed.
+* `threshold` Maximum number of NAs, in 0/00, per variable to be imputed.
+* `k` integer. The number of neighbors employed in KNN algorithm.
+* `parallel` boolean. If parallel=TRUE missing value imputation algorithm will be run in parallel.
+
+Please check the package main page of `preprocess_omic_list` for more information.
+
+### transformdata()
+**Source code**
+```
+my.transformeddata <- transformdata(
+  datalist = mypreprocesseddata, 
+  initialrow = 1, 
+  initialcolumn = 3, 
+  treatment1col = 1, 
+  treatment2col = 2, 
+  treatment = 3,
+  transf = NULL
+)
+```
+Arguments:
+* `datalist` List with different preprocessed omic levels. pRoDS class object.
+* `initialrow` First row of numeric data within datasets.
+* `initialcolumn` First column of numeric data within datasets.
+* `treatment1col` Column number in which treatment 1 is indicated.
+* `treatment2col` Column number in which treatment 2 is indicated (if applicable). If there is only one treatment indicate the same column as treatment1col.
+* `treatment` numeric. Set 1 to split the dataset according to treatment1, 2 to split the dataset according to treatment 2 and 3 to split the dataset according to the combination of both treatments.
+* `transf` Character vector, where transf and datalist should have the same length determining the method used to transform each omiclevel. If only one value is provided as transf="Log" all the omiclevel will be log transformed, available options are:
+  + z <- data scaling
+  + z-centered <- data centering and scaling
+  + Log10 <- logarithmic transformation *please note negative values will yield a NaN
+  + Log10plus1 <- log(data+1) *please note negative values will yield a NaN
+  + box-cox-lambda <- box cox lambda transformation
+  + sqrt <- square root *please note negative values are not allowed
+  + cubic <- cubic root
+  + arcsine <- arcsine *please note maximum absolute value is 100
+
+Please check the package main page of `transformdata` for more information.
+
+### featureselection()
+**Source code**
+```
+my.selectedfeatures <- featureselection(
+  datalist = mypreprocesseddata, 
+  initialrow = 1, 
+  initialcolumn = 2, 
+  treatment1col = 1,
+  treatment2col = NULL,
+  treatment = 1,
+  method = "IQR", 
+  threshold = 0.8,
+  parametric = TRUE,
+  stat = "p",
+  abovebelow = "Below"
+)
+```
+```
+FEATURE SELECTION
+
+IQR filtering: Single processor core will be used. It may take a while...
+
+IQR filtering: Out of 1228 variables, 1018 showed an IQR Below 80 % average IQR.
+
+IQR filtering: Out of 118 variables, 105 showed an IQR Below 80 % average IQR.
+
+IQR filtering: Out of 6 variables, 3 showed an IQR Below 80 % average IQR.
+
+IQR filtering: Out of 5 variables, 5 showed an IQR Below 80 % average IQR.
+```
+
+Arguments:
++ `datalist` List with different preprocessed omic levels. pRoDS class object.
++ `initialrow` First row of numeric data within datasets.
++ `initialcolumn` First column of numeric data within datasets.
++ `treatment1col` Column number in which treatment 1 is indicated.
++ `treatment2col` Column number in which treatment 2 is indicated (if applicable). If there is only one treatment indicate the same column as treatment1col.
++ `treatment` numeric. Set 1 to split the dataset according to treatment1, 2 to split the dataset according to treatment 2 and 3 to split the dataset according to the combination of both treatments.
++ `method` Method for selecting variables: 
+    + "IQR"- interquartile range
+    + "Stat" - ANOVA/Kruskal Wallis
+    + "VarCoef" - Coefficient of variation.
++ `threshold` Desired threshold to apply to the data.
+    +  For "IQR": % over the average IQR
+    +  For "Stat": p or q value
+    +  For "VarCoef": Coefficient of variation
++ `parametric` boolean (TRUE, FALSE). If TRUE ANOVA test will be used, if FALSE Kruskal Wallis.
++ `stat` Indicates which statistic will be used p-values,"p", or q-values, "q". Only required when method = "Stat".
++ `abovebelow` character. Set to "Above" for keeping those variable- values above the threshold or "Below" to keep those variables below the threshold.
+
+Please check the package main page of `featureselection` for more information.

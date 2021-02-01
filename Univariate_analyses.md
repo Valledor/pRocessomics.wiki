@@ -1,12 +1,12 @@
 ## Univariate analyses: Introduction
-With pRocessomics you will be able to perform parametric (t-test, ANOVA) and non-parametric (U-Mann-Whitney, Kruskal-Wallis) univariate tests calculating p-values and also FDR (q-values). Furthermore, in our univariate_wizard() you will find a handy tool for testing dataset parametricity using Kolmogorov and Levene tests. During the wizard you will be able to export different plots and tables ready to publish (see below).
+With pRocessomics you will be able to perform parametric (t-test, ANOVA) and non-parametric (U-Mann-Whitney, Kruskal-Wallis) univariate tests calculating p-values and also FDR (q-values). Furthermore, in our `univariate_wizard()` you will find a handy tool for testing dataset parametricity using Kolmogorov and Levene tests. During the wizard, you will be able to export different plots and tables ready to publish (see below).
 
 ### Using the wizard
 Using pRocessomics wizard for doing a Venn analysis over your dataset is as simple as typing:
 ```
-> univariate_wizard()
+univariate_wizard()
 ```
-This wizard only requires a processed omics list object, POL. Don't worry this object is created after finishing preprocessing wizard. Then you only need to carefully read screen messages and follow instructions until finishing. At the end you will be able to export plots and tables. This wizard has several functions:
+This wizard only requires a processed omics list object, POL. Don't worry this object is created after finishing preprocessing wizard. Then you only need to carefully read screen messages and follow instructions until finishing. At the end, you will be able to export plots and tables. This wizard has several functions:
 
 ### Parametricity test and data transformation
 After selecting the dataset you want to process, you will be asked for testing data parametricity. We strongly recommend you perform this step to start knowing your data.

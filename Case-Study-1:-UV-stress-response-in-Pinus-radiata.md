@@ -11,16 +11,22 @@ The different elements in the list should be named (proteins, metabolites, etc.)
 
 If you have troubles importing your data into pRocessomics, [**please check this tutorial**](/dataimport.md).
 
-For this case study you only need to load sample dataset. 
-
-### Source code
+For this case study, you only need to load a sample dataset. 
+**Source code**
 ```
-  > library("pRocessomics)
-  > datalist <- pRocessomics::UVdataset
+# load package and data
+library("pRocessomics")
+datalist <- pRocessomics::UVdataset
+```
+```
+# load annotations
+my.data.annot<- pRocessomics::UVdataset_ids
 ```
 
-# Stage 1, data pre-processing
-Before exploring our data, few considerations may be taken into account: as omics datasets are often obtained from mass spectrometry techniques, such as proteome and metabolome, some values can be missed, or may need a global abundance scaling. To overcome these issues, the first step in our analysis is to run preprocess_omic_list function. This function will perform missing data imputation, empty columns removal and abundance balancing.
+# Step 1 - Data pre-processing
+Before exploring our data, few considerations may be taken into account: as omics datasets are often obtained from mass spectrometry techniques, such as proteome and metabolome, some values can be missed or may need a global abundance scaling. To overcome these issues, the first step in our analysis is to run `preprocess_omic_list` function. This function will perform missing data imputation, empty columns removal, and abundance balancing.
+
+If you want to know more about Data pre-processing, [please check this tutorial](Pre-processing-your-data).
 
 ## Missing value imputation
 There are three available options: using a RandomForest algorithm, k-nearest neighbor and do not imput missing values. This argument can be provided as a vector defining the desired operation for each omic layer in the dataset. In our case study, we will employ different methods to illustrate the capability of pRocessomics.

@@ -361,5 +361,351 @@ export_table(
   "univariate.xlsx"
 )
 ```
+
+## Venn
+With this package, we can easily draw Venn diagrams. In our example, we will compare 5 experimental treatments at the protein level. This function is prepared to draw plots when data have more than one treatment. As in other plots, Venn analysis is a two-step process. First, we generate a Venn object.
+
+**Source code**
+```
+# Generation of Venn object
+
+uv_venn_proteins <- Venn_analysis(
+  datalist = my.preprocessed.list,
+  initialrow = 1,
+  initialcolumn = 2,
+  treatment1col = 1,
+  treatment2col = NA,
+  treatment = 1,
+  omiclevel = "proteome",
+  threshold = 3
+)
+```
+... then, we plot it ... 
+
+**Source code**
+```
+# Plot Venn object
+
+venn_plot.proteome <- Venn_plot(
+  datalist = uv_venn_proteins,
+  Euler.dist = TRUE, 
+  alpha = 0.5, 
+  num.cex = 3,
+  font.cex = 3
+)
+```
+... and, we export the plot and the table.
+
+**Source code**
+```
+# Plot 
+
+export_plot(
+  plot_object = venn_plot.proteome,
+  filename= "venn_plot.proteome.pdf",
+  width=NULL,
+  height=NULL,
+  cutoff=NULL
+)
+```
+**Source code**
+```
+# Results table with variable groups
+
+export_table(
+  result_list = uv_venn_proteins,
+  filename = "uv_venn_proteins.xlsx"
+)
+```
+This is the plot that we created:
+
+![](https://github.com/Valledor/pRocessomics/blob/master/img/11.case1_venn_plot.proteome.png)
+![](11.case1_venn_plot.proteome.png)
+
+See the output table of `Venn_analysis()`:
+
+|Groups|Frecuency|Variables|
+|-----|-----|-----|
+|2d|3| X355498298; X257783296; X226456407
+|2d_r|12| X116785835; X148910751; X148905922; X148906219; X149774708; X302142202; X222631550; X300154990; X408902955; X241939155; X116784487; X297736681
+|-----|-----|-----|
+
+With this table, we can know the unique and common variables (proteins) in the different treatments.
+
+## Mapman clustering
+If mapman annotations are available, we can take advantage and get descriptive statistics and classifications considering functional groups. First of all, we need to define a mapman group. Multiple parameters can be established here in order to group variables, treatments... please, have a deeper look onto documentation.
+
+**Source code**
+```
+uvmapman <- mapman_group(
+  datalist = my.preprocessed.list,
+  annotation = my.data.annot,
+  initialrow = 1,
+  initialcolumn = 2,
+  treatment1col = 1,
+  treatment2col = NULL,
+  group = TRUE,
+  omiclevel = "proteome",
+  threshold = 1,
+  stats = FALSE, 
+  scalevalues = FALSE
+)
+```
+**Expected output**
+```
+GROUPING VARIABLES ACCORDING TO MAPMAN
+
+Single thread computing. It may take a while...
+
+
+Out of  1228 initial variables,  0 have been found to be empty and dropped from the analysis
+mapman_group: done!
+```
+Then, we can see the variable means in each treatment and functional categories. Moreover, we can see  `uvmapman$sd`, `uvmapman$number_bin_elements`, `uvmapman$pvalues`,and  `uvmapman$treatments`.
+
+**Source code**
+```
+uvmapman$mean
+```
+**Expected output**
+
+```
+                                                           C         2h          8h         2d           r
+glycolysis                                        1.78046304  1.7693593  1.32746625  1.5365965  2.12026265
+PS                                               39.87065276 34.2616090 31.88831477 38.3266502 43.07848012
+gluconeogenesis / glyoxylate cycle                1.29279225  1.3215765  1.61827332  1.4113712  1.49630109
+minor CHO metabolism                              0.40309753  0.3342143  0.32316548  0.4589229  0.69546455
+```
+Once groups are defined, we can plot data in different ways. We can get an overview of how different functional categories change with the different treatments:
+
+**Source code**
+```
+mapman_plot.bar <- mapman_plot(
+  MMOlist = uvmapman,
+  plottype = "bar",
+  ploterror = TRUE,
+  logscale = FALSE,
+  hmparameters = c("manhattan","manhattan","ward.D",TRUE,"row"),
+  normbyelements = FALSE,
+  fontsizes = c(14,10,16,12)
+)
+```
+![](https://github.com/Valledor/pRocessomics/blob/master/img/11.case1_mapman_plot.bar.png)
+![](11.case1_mapman_plot.bar.png)
+
+Since we employ Plot.ly, you can make zoom or select treatments in order to explore your data. Below you can see a detail of the plot above, but filtering out control (C) and recovered (r) treatments.
+
+![](https://github.com/Valledor/pRocessomics/blob/master/img/11.case1_mapman_plot.bar_zoom.png)
+![](11.case1_mapman_plot.bar_zoom.png)
+
+Heatmaps can also be a plot with ease.
+```
+  mapman_plot.heatmap <- mapman_plot(
+    MMOlist = uvmapman,
+    plottype = "heatmap",
+    ploterror = TRUE,
+    logscale = TRUE,
+    hmparameters = c("manhattan","manhattan","ward.D",TRUE,"row"),
+    normbyelements = FALSE,
+    fontsizes = c(14,10,16,12)
+  )
+```
+![](https://github.com/Valledor/pRocessomics/blob/master/img/11.case1_mapman_plot.heatmap.png)
+![](11.case1_mapman_plot.heatmap.png)
+
+# Step 3 - Multivariate Analysis
+## Principal Component Analysis (PCA)
+To further explore the dataset, several analyses can be performed, as Principal Component Analysis (PCA) for complexity reduction: Please note omiclevel = c ("proteome", "metabolome", "genexpression", "physiology") is a vector that means all datasets will be concatenated to be the input of a single analysis. 
+
+```
+PCA.data <- pca_analysis(
+  datalist = my.preprocessed.list,
+  annotation = NULL,
+  initialrow = 1,
+  initialcolumn = 2,
+  treatment1col = 1, 
+  treatment2col = NULL,
+  treatment = 1,
+  omiclevel = c ("proteome", "metabolome", "genexpression", "physiology") 
+)
+```
+
+Eigenvalues and cumulative explained variance can be extracted from `PCA.data` as follows:
+
+**Source code**
+```
+Eigenvalues <- PCA.data$pca$sdev^2
+
+Eigenvalues
+
+ [1] 4.562250e+02 2.431362e+02 2.161530e+02 1.810154e+02 7.079485e+01 3.806293e+01
+ [7] 3.182494e+01 2.500919e+01 2.239129e+01 1.971764e+01 1.879724e+01 1.709503e+01
+[13] 1.515910e+01 1.618203e+00 1.421158e-28
+```
+**Source code**
+```
+explainedvariance <- round((PCA.data$pca$sdev^2)*100/sum(PCA.data$pca$sdev^2),2)
+
+explainedvariance
+ [1] 33.62 17.92 15.93 13.34  5.22  2.80  2.35  1.84  1.65  1.45  1.39  1.26  1.12
+[14]  0.12  0.00
+
+cumulative_exp_var <- cumsum(explainedvariance)
+
+cumulative_exp_var
+ [1]  33.62  51.54  67.47  80.81  86.03  88.83  91.18  93.02  94.67  96.12  97.51
+[12]  98.77  99.89 100.01 100.01
+```
+PCA loadings can be accessed as:
+```
+PCA.data$pca$rotation
+```
+In order to plot the sample distribution in the selected components (in this case X axis Component, Component 1; Y axis Component, Component 2) we use the function `pca_plot`:
+
+**Source code**
+```
+pca_plot.score <- pca_plot(
+  pca_list = PCA.data,
+  treatment = 1,
+  compX = 1,
+  compY = 2,
+  compZ = NULL,
+  plottype = "Score",
+  useannot = FALSE,
+  fontsizes = c(14,10,16,12), 
+  fortopscoring = c(1,20,"abs"),
+  confidence = 0.9
+)
+```
+
+**Expected output**
+```
+Out of  1228 initial variables,  0 have been found to be empty and dropped from the analysis
+
+CALCULATING PCA
+
+Single thread computing. It may take a while...
+
+
+pca_analysis: done!
+```
+**Source code**
+```
+# Export plot
+
+export_plot(
+  plot_object = pca_plot.score, 
+  filename = "pca_plot.score.pdf", 
+  width = NULL,
+  height = NULL,
+  cutoff = NULL
+)
+```
+![](https://github.com/Valledor/pRocessomics/blob/master/img/11.case1_pca_plot.score.png)
+![](11.case1_pca_plot.score.png)
+
+
+From PCA sample plot, we can observe the separation among the different UV exposition times. 
+
+We can obtain different kinds of plots. As example, if we want to see the explained variance percentage of each component, we can use the `plottype = "Scree"`
+
+**Source code**
+```
+pca_plot.scree <- pca_plot(
+  pca_list = PCA.data,
+  treatment = 1,
+  compX = 1,
+  compY = 2,
+  compZ = NULL,
+  plottype = "Scree",
+  useannot = FALSE,
+  fontsizes = c(14,10,16,12), 
+  fortopscoring = c(1,20,"abs"),
+  confidence = 0.9
+)
+```
+**Source code**
+```
+# Export plot
+
+export_plot(
+  plot_object = pca_plot.scree, 
+  filename = "pca_plot.scree.pdf", 
+  width = NULL,
+  height = NULL,
+  cutoff = NULL
+)
+```
+![](https://github.com/Valledor/pRocessomics/blob/master/img/11.case1_pca_plot.scree.png)
+![](11.case1_pca_plot.scree.png)
+
+
+Moreover, an interesting plot is the top-scoring of a selected component. This plot allows us to see the top-scoring variable (loading). For that, we use the argument `plottype = "Topscoring"`.
+
+**Source code**
+
+First, the 20 top score variable in component 1 (left):
+```
+pca_plot.topscoring.1 <- pca_plot(
+  pca_list = PCA.data,
+  treatment = 1,
+  compX = 1,
+  compY = 2,
+  compZ = NULL,
+  plottype = "Topscoring",
+  useannot = TRUE,
+  fontsizes = c(14,10,16,12), 
+  fortopscoring = c(1,20,"abs"),
+  confidence = 0.9
+)
+```
+**Source code**
+
+```
+# Export the plot
+
+export_plot(
+  plot_object = pca_plot.topscoring.1, 
+  filename = "pca_plot.topscoring.1.pdf", 
+  width = NULL,
+  height = NULL,
+  cutoff = NULL
+)
+```
+Second, the 20 top score variable in component 2 (right)
+
+**Source code**
+```
+pca_plot.topscoring.2 <- pca_plot(
+  pca_list = PCA.data,
+  treatment = 1,
+  compX = 1,
+  compY = 2,
+  compZ = NULL,
+  plottype = "Topscoring",
+  useannot = my.data.annot,
+  fontsizes = c(14,10,16,12), 
+  fortopscoring = c(2,20,"abs"),
+  confidence = 0.9
+)
+```
+**Source code**
+```
+# Export the plot
+
+export_plot(
+  plot_object = pca_plot.topscoring.2, 
+  filename = "pca_plot.topscoring.2.pdf", 
+  width = NULL,
+  height = NULL,
+  cutoff = NULL
+)
+```
+![](https://github.com/Valledor/pRocessomics/blob/master/img/11.case1_pca_plot.topscoring1&2.png)
+![](11.case1_pca_plot.topscoring1&2.png)
+
+
+
+
 ...work in progress...
 please check back soon!

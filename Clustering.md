@@ -393,7 +393,7 @@ Arguments:
   * scaling and centering <- 2 
   * column scaling expressed as decimal <- 3 
   * row scaling expressed as decimal <- 4
-* `clusters` Vector (length 2) indicating the maximum and the minimum number of cluster to test.
+* `clusters` Vector (length 2) indicating the maximum and the minimum number of clusters to test.
 * `show.elbow.plot`	Boolean indicating whether elbow plot is desired to be displayed.
 
 **Source code**
@@ -426,8 +426,116 @@ kmeans_plot(
 
 Arguments:
 * `kmeansobject` List containing kmeans analysis result generated with `pRocessomics::kmeans_analysis()`.
-* `clusternumber` Numeric. Number of clusters to be represented. Note that the number of clusters has to be concordant with the respective analysis. If set to NULL or not declared and selected plottype is kmeansclust all calculated plot will be displayed and in the case of heatmap plottype all variables wiil be displayed as heatmap rows.
+* `clusternumber` Numeric. Number of clusters to be represented. Note that the number of clusters has to be concordant with the respective analysis. If set to NULL or not declared and the selected plottype is kmeansclust all calculated plots will be displayed and in the case of heatmap plottype all variables will be displayed as heatmap rows.
 * `plottype` Character. Class of the plot to display available options are kmeansclust and heatmap.
 * `fontsizes` Vector (length 4) containing the font sizes to be used in the plot.
 
+### mapman_group() and mapman_plot()
+For more versatility you can use `mapman_group()` for doing the analysis (sort and group the variables according to Mapman categories or custom annotations), and `mapman_plot()`  for visualizing results. See below for more detailed information about their use.
 
+**Source code**
+```
+mapman <- mapman_group(
+  datalist = my.preprocessed.list,
+  annotation = my.data.annot,
+  initialrow = 1,
+  initialcolumn = 2, 
+  treatment1col = 1,
+  treatment2col = 1,
+  treatment = 3,
+  group = FALSE,
+  omiclevel = NULL,
+  threshold = 1,
+  stats = FALSE,
+  scalevalues = FALSE
+)
+```
+Arguments:
+* `datalist` List with different preprocessed omic levels. POL class object.
+* `annotation` "annot" class object containing variables descriptions according to mercator mapman, generated from `pRocessomics::importannotation()` function.
+* `initialrow` First row of numeric data within datasets.
+* `initialcolumn` First column of numeric data within datasets.
+* `treatment1col` Column number in which treatment 1 is indicated.
+* `treatment2col` Column number in which treatment 2 is indicated (if applicable). If there is only one treatment indicate the same column as treatment1col.
+* `treatment` Numeric. Set 1 to split the dataset according to treatment1, 2 to split the dataset according to treatment 2 and 3 to split the dataset according to the combination of both treatments.
+* `group` Boolean to indicating whether replicates from the same treatment should be grouped. If set to positive average values will be shown.
+* `omiclevel` Character vector indicating the quoted name or names of the omiclevel(s) to be analyzed.
+* `threshold` Number indicating a number of minimum variables in a Mapman category to consider that category. Default 1.
+* `stats`	Boolean indicating whether stats calculations as standard deviation and pvalues should be returned with the mapman table.
+* `scalevalues` Boolean indicating whether the values of the variables should be scaled to carry out the pvalue calculations. It will be only considered if stats = TRUE.
+
+
+Also, you can export the MapMan grouped table with sums of abundances according to Mapman categories.
+**Source code**
+```
+export_table(
+  result_list = mapman,
+  filename = NULL
+)
+```
+
+If you want to plot the MapMan group results (mapman_group object), `mapman_plot()` function can be used. In pRocessomics, there are available several plots (barplot, pie charts and heatmaps).
+**Source code**
+```
+# Functional categories bar plot
+mapman_bar <- mapman_plot(
+  MMOlist = mapman,
+  plottype = "bar",
+  ploterror = TRUE,
+  logscale = FALSE,
+  hmparameters = c("correlation","correlation","ward.D",TRUE,"row"),
+  normbyelements = FALSE,
+  fontsizes = c(14,10,16,12)
+)
+```
+**Expected output**
+![](https://github.com/Valledor/pRocessomics/blob/master/img/7.mapman_bar_proteome.png)
+![](7.mapman_bar_proteome.png)
+
+**Source code**
+```
+# Functional categories heatmap
+mapman_heatmap <- mapman_plot(
+  MMOlist = mapman,
+  plottype = "heatmap",
+  ploterror = TRUE,
+  logscale = TRUE,
+  hmparameters = c("manhattan","manhattan","ward.D",TRUE,"row"),
+  normbyelements = FALSE,
+  fontsizes = c(14,10,16,12)
+)
+```
+**Expected output**
+![](https://github.com/Valledor/pRocessomics/blob/master/img/7.mapman_heatmap_proteome.png)
+![](7.mapman_heatmap_proteome.png)
+
+**Source code**
+```
+# Functional categories pie chart
+mapman_pie <- mapman_plot(
+  MMOlist = mapman,
+  plottype = "pie",
+  ploterror = TRUE,
+  logscale = FALSE,
+  hmparameters = c("manhattan","manhattan","ward.D",TRUE,"row"),
+  normbyelements = FALSE,
+  fontsizes = c(14,10,16,12)
+)
+```
+**Expected output**
+![](https://github.com/Valledor/pRocessomics/blob/master/img/7.mapman_pie_proteome.png)
+![](7.mapman_pie_proteome.png)
+
+Arguments:
+* `MMOlist` Mapman aggrupation table with sums of abundances according to mapman categories.
+* `plottype` Character.Type of plot to be displayed, "bar", "heatmap" or "pie".
+* `ploterror`	Boolean indicating whether errors within replicas should be shown
+* `logscale`	Boolean indicating whether axis of bar plot should be log-scaled
+* `hmparameters` Character vector (length 5) determining main features of heatmap plot (if defined as plottype argument). 
+  hmparameters <- c("distance measure used in row clustering","distance measure in column clustering","clustering method","displaynumbers","scale") where:
+    *  distance measure used in row/col clustering: character, those methods supported by stats::dist ("correlation","euclidean","maximum","manhattan","camberra","binary","minkowski") 
+    *  clustering method: character, those methods provided by  tats::hclust ("ward.D","ward.D2","single","complete","average","mcquiry","median","centroid")
+    *  displaynumbers: boolean determining if numeric values should be indicated in heatmap cells. 
+    *  scale: character, direction of abundance balancing ("row", "column","none"). If set to row or col the given numbers represent the percentage by bin or by sample respectively.
+* `normbyelements` Boolean indicating if MapMan classification abundances should be divided by the number of elements of each bin. Default FALSE.
+* `fontsizes` Numeric vector, (length = 4) containing fontsizes of title, subtitle and axis labels.

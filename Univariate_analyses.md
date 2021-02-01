@@ -96,11 +96,12 @@ Do you want to try any data transformation?
 1: Yes
 2: No
 ```
-Blabla bla del plot de parametricidad:
-![](https://github.com/Valledor/pRocessomics/blob/master/img/parametricityplot.png)
-![](parametricityplot.png)
+After testing normality and variances equality, a **parametricity plot** is shown in the Viewer pane. This plot shows with different colors the proportion of variables that have a normal distribution in each treatment.
 
-In the case you want to transform data, you will be asked for selecting wich tranformation you want to apply. Since in this step you probably a omic-level specific transformation, you must select what you want to do with each dataset.
+![](https://github.com/Valledor/pRocessomics/blob/master/img/5.my.preprocessed.list_parametricity_plot.png)
+![](5.my.preprocessed.list_parametricity_plot.png)
+
+In the case you want to transform data, you will be asked for selecting which transformation you want to apply. Since in this step you probably an omic-level specific transformation, you must select what you want to do with each dataset.
 
 ```
 Your omic list contains 4 datasets: proteome metabolome genexpression
@@ -124,11 +125,11 @@ Enter one or more numbers separated by spaces, or an empty line to cancel
 9 3 6 6
 ```
 This dumb example shows how not transform proteome, log10 transform metabolome, and square root transform genexpression and physiology datasets.
-After data transformation you can re-check parametricity in order to keep transformations or try new ones. If you are happy with your data, just tell the wizard you don't want to try new transformations, and data processing will continue with the last transformation(s) you tried.
+After data transformation, you can re-check parametricity in order to keep transformations or try new ones. If you are happy with your data, just tell the wizard you don't want to try new transformations, and data processing will continue with the last transformation(s) you tried.
 
 ### Statistical tests
-Then you need to choose which test you want to use, if your dataset only has two treatments you can only choose between t-test (parametric) and u-Mann-Whitney (non-parametric). If you have more than two treatments one-way and two way ANOVA (parametric) and Kruskal-Wallis (non-parametric) are available. To avoid artifacts related to mass spectrometry, if your experiment has more than 5 biological replicates we recommend you using non-parametric tests `cita`.
-Also you can choose to perform posthoc analyses (if there are significant differences between groups, then these groups are compared two-by-two) and also calculate FDR. If you include annotations, final table will include variable names.
+Then you need to choose which test you want to use, if your dataset only has two treatments you can only choose between t-test (parametric) and u-Mann-Whitney (non-parametric). If you have more than two treatments one-way and two-way ANOVA (parametric) and Kruskal-Wallis (non-parametric) are available. To avoid artifacts related to mass spectrometry, if your experiment has more than 5 biological replicates we recommend you using non-parametric tests `cita`. :question:
+Also, you can choose to perform posthoc analyses (if there are significant differences between groups, then these groups are compared two-by-two) and also calculate FDR. If you include annotations, the final table will include variable names.
 
 ```
 You are comparing more than two treatments. Two univariate tests are available: ANOVA
@@ -161,21 +162,94 @@ Out of  5 initial variables,  0 have been found to be empty and dropped from the
 Press [enter] to continue/display next plot
 
 UVdataset_univariate has been saved in global environment.
-
-Do you want to save univariate analysis tables and associated plots in XLS/PDF?
-1: Yes
-2: No
-
-Saving...
 ```
-During the analysis, plots showing p-values distribution are given to the user.
-
-grafico pvalores
-
-Typical output table of univariate_wizard():
+The test result table can be exported. Typical output table of `univariate_wizard()`:
 
 |Variable|Description|Mean Control||SD Control|Mean 2h||SD 2h|...|p-value|q-value|Cvs2h|Cvs5h|2hv5h|
 |-----|-----|-----|----|----|-|------|----|---|---|-|-|-|-|
 |X107599327|TRYPTOPHAN SYNTHASE ALPHA CHAIN|0|±|0|0.0560|±|0.0035|...|0.0012|0.0036|0.0070|0.6174|0.0343|
 |X108773418|ARABIDOPSIS RAB GTPASE HOMOLOG E1B|0.0431|±|0.0083|0.0312|±|0.0072|...|0.3267|0.3299|0.4327|0.2113|0.1832|
 |...|...|...|±|...|...|±|...|...|...|...|...|...|...|
+
+```
+Do you want to save univariate analysis tables and associated plots in XLS/PDF?
+1: Yes
+2: No
+
+Saving...
+```
+During the analysis, plots showing p-values distribution are given to the user. The user can select the kind of plot (distribution plot or histogram plot).
+
+![](https://github.com/Valledor/pRocessomics/blob/master/img/5.distribution&histogram.png)
+![](5.distribution&histogram.png)
+
+## Using the independent functions
+Also, you can use the independent functions. These functions are integrated in  `univariate_wizard` are `transformdata()` (See also [Transform your data]()), `univariate()` and `univariate_plot()`. 
+
+### univariate()
+The objective of univariate function is to perform statistical analyses in order to check variability across treatments. This function requires a POL object, previously defined by using `preprocess_omic_list` or `preprocess_wizard` and, if desired, `transformation_wizard`or `transformdata()`. Moreover, the number of variables could be reduced by different strategies selection (See also [Reduce your data]()).
+
+ You can perform such as parametrics test ( **t test** or **ANOVA**) and non-parametric tests (**Wilcox test** and **Kruskal Wallis test**). There is also the posibility to apply FDR (False Discovery Rate) and post hoc analyses.
+
+```
+univariate_uvdataset <-univariate(
+    datalist = uvdataset_preprocessed,
+    initialrow = 1,
+    initialcolumn = 2,
+    treatment1col = 1,
+    treatment2col = 1,
+    treatment = 1, 
+    parametric = TRUE, 
+    posthoc = TRUE, 
+    FDR = TRUE, 
+    round = 6, 
+    annotatefile = NULL
+)
+```
+Arguments:
+* `datalist` List with different preprocessed omic levels. POL class object.
+* `initialrow` First row of numeric data within datasets.
+* `initialcolumn` First column of numeric data within datasets.
+* `treatment1col` Column number in which treatment 1 is indicated.
+* `treatment2col` Column number in which treatment 2 is indicated (if applicable). If there is only one treatment indicate the same column as treatment1col.
+* `treatment` numeric. Set 1 to split the dataset according to treatment1, 2 to split the dataset according to treatment 2 and 3 to split the dataset according to the combination of both treatments.
+* `parametric` logical. This argument indicates whether the employed test should be or not parametric, depending on the number of available treatments if parametric a t test or ANOVA test will be employed, for non parametric data, Wilcox test or kruskal Wallis test will be employed.
+* `posthoc` logical. This argument indicates whether to do a posthoc test, if parametric = TRUE a TukeyHSD test will be done, for non-parametric analysis Dunn test.
+* `FDR` logical. If TRUE adjusted pvalues will be provided according to Bonferroni method.
+* `round`  numeric. Number of desired decimal digits in the output.
+* `annotatefile` optional. pRoAnnot class object created with `pRocessomics::importannotation` function
+
+### univariate_plot()
+Once you perform the univariate analysis, maybe you want to see how is the statistical distribution of your variables. This function plots disribution plots and histogram of the univariate statistical analyses showing the p value distribution.
+
+````
+# Distribution
+ditribution_plot_univariate_uvdataset<-univariate_plot(
+    univarobject = univariate_uvdataset,
+    plottype = "distribution",
+    annotatefile = NULL, 
+    savetofile = F,
+    filename = NULL
+)
+
+![](https://github.com/Valledor/pRocessomics/blob/master/img/5.distribution.plot_proteome.png)
+![](5.distribution.plot_proteome.png)
+````
+# Histogram 
+histogram_plot_univariate_uvdataset <- univariate_plot(
+ univarobject = univariate_uvdataset,
+ plottype = "histogram",
+ annotatefile = NULL, 
+ savetofile = F,
+ filename = NULL
+)
+````
+![](https://github.com/Valledor/pRocessomics/blob/master/img/5.histogram.plot_proteome.png)
+![](5.histogram.plot_proteome.png)
+
+Arguments:
+* `univarobject` "UNIVAR" class object from univariate_analysis function.
+* `plottype` "distribution" (scatter plot of p-values) or "histogram".
+* `annotatefile` optional, pRoAnnot class object created with `pRocessomics::importannotation` function.
+* `savetofile` logical. TRUE or FALSE, indicating if the plots should be save.
+* `filename` Only applicable if savetofile set to TRUE.

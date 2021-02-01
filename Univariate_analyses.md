@@ -189,7 +189,7 @@ Also, you can use the independent functions. These functions are integrated in  
 ### univariate()
 The objective of univariate function is to perform statistical analyses in order to check variability across treatments. This function requires a POL object, previously defined by using `preprocess_omic_list` or `preprocess_wizard` and, if desired, `transformation_wizard`or `transformdata()`. Moreover, the number of variables could be reduced by different strategies selection (See also [Reduce your data]()).
 
- You can perform such as parametrics test ( **t test** or **ANOVA**) and non-parametric tests (**Wilcox test** and **Kruskal Wallis test**). There is also the posibility to apply FDR (False Discovery Rate) and post hoc analyses.
+You can perform such as parametrics test ( **t test** or **ANOVA**) and non-parametric tests (**Wilcox test** and **Kruskal Wallis test**). There is also the posibility to apply FDR (False Discovery Rate) and post hoc analyses.
 
 ```
 univariate_uvdataset <-univariate(
@@ -231,7 +231,7 @@ ditribution_plot_univariate_uvdataset<-univariate_plot(
     savetofile = F,
     filename = NULL
 )
-
+````
 ![](https://github.com/Valledor/pRocessomics/blob/master/img/5.distribution.plot_proteome.png)
 ![](5.distribution.plot_proteome.png)
 ````
@@ -244,6 +244,7 @@ histogram_plot_univariate_uvdataset <- univariate_plot(
  filename = NULL
 )
 ````
+
 ![](https://github.com/Valledor/pRocessomics/blob/master/img/5.histogram.plot_proteome.png)
 ![](5.histogram.plot_proteome.png)
 

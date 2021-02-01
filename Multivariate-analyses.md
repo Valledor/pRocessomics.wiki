@@ -1,7 +1,7 @@
 ## Introduction
-With pRocessomics you will be able to perform several analyses that allow the user to explore one single data set (proteomics, transcriptomics, metabolomics, ...) and integrate two or more data set measures on the same samples. Thus, pRocessomics contains the most frequently used multivariate methods (Principal Component Analysis (PCA), Independent Component Analysis (ICA), and sparse Partial Least Squared Discriminant Analysis (sPLS-DA)).
-
 Multivariate methods, which simultaneously take all variables into consideration, are generally considered more suitable for high-dimensional “omics” data analysis. 
+
+With pRocessomics you will be able to perform several analyses that allow the user to explore one single data set (proteomics, transcriptomics, metabolomics, ...) and integrate two or more dataset measures on the same samples. Thus, pRocessomics contains the most frequently used multivariate methods (Principal Component Analysis (PCA), Independent Component Analysis (ICA), and sparse Partial Least Squared Discriminant Analysis (sPLS-DA)).
 
 These methods build components that aggregate observable variables (e.g. transcript, proteins, metabolites) to summarize the source of variation in the data. Thus, reduce data dimension and help to capture and explain variation (actual information) in the data. This would be difficult with conventional statistical methods.
 

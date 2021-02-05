@@ -1,6 +1,6 @@
 # Welcome to the pRocessomics wiki!
 
-pRocessomics is a simple but feature-rich pipeline for the statistical process of omics datasets. It was born out of the observation that this process is annoying and sometimes confusing; furthermore all the individual pieces of the process exist already but the available integrative solutions either don’t work, lack functions, are overly complicated or rely on non-free software. With pRocessomics you can perform state-of-the-art analyses done typing less than 6 lines of code if you follow our wizards.
+pRocessomics is a simple but feature-rich pipeline for the statistical processing of omics datasets. It was born out of the observation that this process is annoying and sometimes confusing; furthermore all the individual pieces of the process exist already but the available integrative solutions either don’t work, lack functions, are overly complicated or rely on non-free software. With pRocessomics you can perform state-of-the-art analyses typing less than 6 lines of code if you follow our wizards.
 ***
 **WARNING** This document started as internal draft and now we are documenting everything in our package and also developing case studies. In consequence, sections might not be clear, bugs are expected, and a lot of features will be soon introduced.
 

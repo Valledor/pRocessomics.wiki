@@ -11,7 +11,7 @@ pRocessomics is a simple but feature-rich pipeline for the statistical processin
 ***
 ## Index:
 * [pRocessomics overview and basic workflow](Basic-worflow-of-pRocessomics)
-* [Importing datasets to pRoteomics](How-to-import-your-data)
+* [Importing datasets to pRocessomics](How-to-import-your-data)
 * [Pre-processing datasets](Pre-processing-your-data)
 * [Descriptives and Univariate analyses](Univariate_analyses)
 * [Qualitative analyses and Venn plots](venn)

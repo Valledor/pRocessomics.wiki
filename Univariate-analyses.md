@@ -11,12 +11,12 @@ univariate_wizard()
 #                          Welcome to pRocessomics Univariate Analysis Wizard                          #
 #########################################################################################################
 
-This wizard is aimed to guide you for properly analyze your datasets. Please note that this module 
+This wizard is aimed to guide you to properly analyze your datasets. Please note that this module 
 will only work if you have preprocessed your data with preprocess_wizard() or preprocess_omic_list 
 functions().Please read 'https://github.com/Valledor/pRocessomics/wiki/Univariate' before continuing.
 
 If you have preprocessed the data by yourself please change the class of your datalist to 'POL' before 
-proceeding. But do it at your own risk, no data structure and quality check will be performed. We 
+proceeding. But do it at your own risk, no data structure and a quality check will be performed. We 
 strongly recommend using pRocessomics import, annotation, preprocess and transform functions.
 
 Press [enter] to continue...
@@ -33,29 +33,29 @@ Selection: 1
 You have selected uvdataset_preprocessed dataset. This dataset has the following omic levels:
 
 proteome metabolome geneexpression physiology
-Importing dataset settings from global environment
+Importing dataset settings from the global environment
 
 Initialrow: 1 	Treatment1 column:  1 	Treatment2: NA 	Initialcolumn:  2
 
 Selected Treatment: 1
 
-Do you agree employing these dataset settings?
+Do you agree to employ these dataset settings?
 
 1: Yes
 2: No
 
 Selection: 1
 ```
-This wizard only requires a processed omics list object, POL. Don't worry this object is created after finishing preprocessing wizard. Then you only need to carefully read screen messages and follow instructions until finishing. At the end, you will be able to export plots and tables. This wizard has several functions:
+This wizard only requires a processed omics list object, POL. Don't worry this object is created after finishing preprocessing wizard. Then you only need to carefully read screen messages and follow instructions until finishing. In the end, you will be able to export plots and tables. This wizard has several functions:
 
 ### Parametricity test and data transformation
 After selecting the dataset you want to process, you will be asked for testing data parametricity. We strongly recommend you perform this step to start knowing your data.
 
-To to this, your data will be split by treatments and normality will be tested considering the different biological replicates (Kolmogorov-Smirnov). Then the variances of the different treatments are compared (Levene). The log will inform you the percentage of variables fulfilling parametricity criteria. This log is automatically saved in your working directory, but at the end of the process a graph will visually summarize these results.
+To do this, your data will be split by treatments and normality will be tested considering the different biological replicates (Kolmogorov-Smirnov). Then the variances of the different treatments are compared (Levene). The log will inform you of the percentage of variables fulfilling parametricity criteria. This log is automatically saved in your working directory, but at the end of the process, a graph will visually summarize these results.
 
 
 ```
-Do you want to test is your data is parametric (normal-distributed and homocedastic) before starting?
+Do you want to test if your data is parametric (normal-distributed and homoscedastic) before starting?
 Knowing your data before performing univariate analyses is relevant for deciding the best statistical test
 to apply.
 1: Yes
@@ -74,11 +74,11 @@ Out of 1228 variables, 1150 (93.65%) have equal variances (Levene p > 0.05)
 
 Plot legend:
 Parametricity plot depicts whether your data is (or not) normally distributed according to
-the different treatments and whether the variance of the data is homocedastic (light green) or
+the different treatments and whether the variance of the data is homoscedastic (light green) or
 heterocedastic (yellow).
 Normality is illustrated taking into account each treatment of each variable. The color cases show how
 many treatments of each variable are normally distributed.
-For considering a dataset is parametric each line (normality and homocedasticity) should be the greener
+For considering a dataset is parametric each line (normality and homoscedasticity) should be the greener
 the better!
 
 Do you want to save this plot and associated tables?
@@ -86,7 +86,7 @@ Do you want to save this plot and associated tables?
 2: No
 
 If you are interested in using parametric tests but your data does not fulfill
-normality and/or homocedascity assumptions, you can try again with data
+normality and/or homoscedasticity assumptions, you can try again with data
 transformation.
 
 Data transformation is a common step in omics workflow, in pRocessomics there
@@ -161,7 +161,7 @@ Out of  6 initial variables,  0 have been found to be empty and dropped from the
 Out of  5 initial variables,  0 have been found to be empty and dropped from the analysis
 Press [enter] to continue/display next plot
 
-UVdataset_univariate has been saved in global environment.
+UVdataset_univariate has been saved in the global environment.
 ```
 The test result table can be exported. Typical output table of `univariate_wizard()`:
 
@@ -184,12 +184,12 @@ During the analysis, plots showing p-values distribution are given to the user. 
 ![](5.distribution&histogram.png)
 
 ## Using the independent functions
-Also, you can use the independent functions. These functions are integrated in  `univariate_wizard` are `transformdata()` (See also [Transform your data]()), `univariate()` and `univariate_plot()`. 
+Also, you can use the independent functions. These functions are integrated in  `univariate_wizard` are `transformdata()` (See also [Transform your data](Pre-processing-your-data)), `univariate()` and `univariate_plot()`. 
 
 ### univariate()
-The objective of univariate function is to perform statistical analyses in order to check variability across treatments. This function requires a POL object, previously defined by using `preprocess_omic_list` or `preprocess_wizard` and, if desired, `transformation_wizard`or `transformdata()`. Moreover, the number of variables could be reduced by different strategies selection (See also [Reduce your data]()).
+The objective of the univariate function is to perform statistical analyses in order to check variability across treatments. This function requires a POL object, previously defined by using `preprocess_omic_list` or `preprocess_wizard` and, if desired, `transformation_wizard`or `transformdata()`. Moreover, the number of variables could be reduced by different strategy selection (See also [Reduce your data](Pre-processing-your-data)).
 
-You can perform such as parametrics test ( **t test** or **ANOVA**) and non-parametric tests (**Wilcox test** and **Kruskal Wallis test**). There is also the posibility to apply FDR (False Discovery Rate) and post hoc analyses.
+You can perform such as parametric test ( **t-test** or **ANOVA**) and non-parametric tests (**Wilcox test** and **Kruskal Wallis test**). There is also the possibility to apply FDR (False Discovery Rate) and post hoc analyses.
 
 ```
 univariate_uvdataset <-univariate(
@@ -213,14 +213,14 @@ Arguments:
 * `treatment1col` Column number in which treatment 1 is indicated.
 * `treatment2col` Column number in which treatment 2 is indicated (if applicable). If there is only one treatment indicate the same column as treatment1col.
 * `treatment` numeric. Set 1 to split the dataset according to treatment1, 2 to split the dataset according to treatment 2 and 3 to split the dataset according to the combination of both treatments.
-* `parametric` logical. This argument indicates whether the employed test should be or not parametric, depending on the number of available treatments if parametric a t test or ANOVA test will be employed, for non parametric data, Wilcox test or kruskal Wallis test will be employed.
-* `posthoc` logical. This argument indicates whether to do a posthoc test, if parametric = TRUE a TukeyHSD test will be done, for non-parametric analysis Dunn test.
-* `FDR` logical. If TRUE adjusted pvalues will be provided according to Bonferroni method.
-* `round`  numeric. Number of desired decimal digits in the output.
+* `parametric` logical. This argument indicates whether the employed test should be or not parametric, depending on the number of available treatments if parametric a t-test or ANOVA test will be employed, for non-parametric data, Wilcox test or Kruskal Wallis test will be employed.
+* `posthoc` logical. This argument indicates whether to do a posthoc test, if parametric = TRUE a Tukey HSD test will be done, for non-parametric analysis Dunn test.
+* `FDR` logical. If TRUE adjusted p-values will be provided according to the Bonferroni method.
+* `round`  numeric. The number of desired decimal digits in the output.
 * `annotatefile` optional. pRoAnnot class object created with `pRocessomics::importannotation` function
 
 ### univariate_plot()
-Once you perform the univariate analysis, maybe you want to see how is the statistical distribution of your variables. This function plots disribution plots and histogram of the univariate statistical analyses showing the p value distribution.
+Once you perform the univariate analysis, maybe you want to see how is the statistical distribution of your variables. This function plots distribution plots and histogram of the univariate statistical analyses showing the p-value distribution.
 
 ````
 # Distribution

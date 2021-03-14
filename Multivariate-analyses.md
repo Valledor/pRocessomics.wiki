@@ -26,10 +26,10 @@ The results of PCA are usually discussed in terms of scores and loadings (see th
 linear representation of nongaussian data so that the components are statistically independent, or as independent as possible.
 ### sparse Partial Least Squared Discriminant Analysis (sPLS-DA)
 sPLS-DA also allows performing variable selection and classification. But with this approach, you can select the most predictive (the most discriminative variables ). Moreover, sPLS-DA is **supervised method** and it selects the variables with respect to different sample classes or treatments. 
-With sPLS-DA you can select the optimal number of components and number of variables in each component. Then, you can evaluate the sPLS-DA tunning with DA model.
+With sPLS-DA you can select the optimal number of components and number of variables in each component. Then, you can evaluate the sPLS-DA tunning with the DA model.
 ```
 ```
-In the figure below, you can see DA model previously performing keepX (lef figure) and after performing keepX (right figure).
+In the figure below, you can see the DA model previously performing keepX (left figure) and after performing keepX (right figure).
 ![]()
 ![]()
 
@@ -92,7 +92,7 @@ Initialrow: 1 	Treatment1 column:  1 	Treatment2: NA 	Initialcolumn:  2
 
 Selected Treatment: 1
 
-Do you agree employing these dataset settings?
+Do you agree to employ these dataset settings?
 
 1: Yes
 2: No
@@ -123,9 +123,9 @@ pca_analysis: done!
 Press [enter] to continue
 ```
 ```
-Output object name was not set by user. Employing default name:  
+The output object name was not set by the user. Employing default name:  
 my.preprocessed.list_pca
-my.preprocessed.list_pca has been exported successfuly to your global environment
+my.preprocessed.list_pca has been exported successfully to your global environment
 
 Do you want to save PCA results in .XLSX?
 
@@ -147,7 +147,7 @@ Results saved in your working directory, C:/Users/crist/Documents, as
 201223_1116_pca_results.xlsx .
 ```
 ```
-Are your ready to plot PCA results?
+Are you ready to plot PCA results?
 
 1: Yes
 2: No
@@ -170,12 +170,12 @@ Biplot, PCA biplot showing samples and variables, Score + Var
 6: Biplot
 7: Composite
 ```
-The next plot represents he variance explained by each component.
+The next plot represents the variance explained by each component.
 
 ![]()
 ![](8.pca_Scree_plot_proteome.png)
 
-Then, you will be asked if you want to save the plot and if you want to try other plot type.
+Then, you will be asked if you want to save the plot and if you want to try another plot type.
 ```
 Selection: 1
 Do you want to export the current plot?
@@ -197,7 +197,7 @@ Do you want to try any other PCA plot type?
 
 Selection: 1
 ```
-Now, you can select other plot type. 
+Now, you can select another plot type. 
 
 ```
 Please select the results you want to plot
@@ -217,7 +217,7 @@ Biplot, PCA biplot showing samples and variables, Score + Var
 7: Composite
 
 Selection: 2
-Now you will select which components will be plot
+Now you will select which components will be plotted
 Component to be plotted in X axis (type 1 for PC1, 2 for PC2, ...)
 1
 Component to be plotted in Y axis (type 1 for PC1, 2 for PC2, ...)
@@ -307,7 +307,7 @@ Do you want to try any other PCA plot type?
 
 Selection: 1
 ```
-The next plot shows  top scoring variables in the first principal component. 
+The next plot shows top scoring variables in the first principal component. 
 
 ![]()
 ![](8.pca_Topscoring_plot_proteome.png)
@@ -329,7 +329,7 @@ Biplot, PCA biplot showing samples and variables, Score + Var
 7: Composite
 
 Selection: 5
-Now you will select which components will be plot
+Now you will select which components will be plotted
 Component to be plotted in X axis (type 1 for PC1, 2 for PC2, ...)
 1
 Component to be plotted in Y axis (type 1 for PC1, 2 for PC2, ...)
@@ -359,7 +359,7 @@ Do you want to try any other PCA plot type?
 
 Selection: 1
 ```
-Also, you will be able to plot the loadings (variables). In this case,  dots colors explain the annotation information related with functional categories.
+Also, you will be able to plot the loadings (variables). In this case, dot colors explain the annotation information related to functional categories.
 
 ##LAURA## Se acaban los colores y si se observa bien se ven puntos blancos superpuestos.
 
@@ -411,7 +411,7 @@ directory: C:/Users/crist/Documents
 ![]()
 ![](8.pca_Composite_plot_proteome.png)
 
-In the working directory is going to save the .xlsx file and file that contains all the wizard dialoge and the answered questions.
+In the working directory is going to save the .xlsx file and file that contains all the wizard dialogue and the answered questions.
 ### ica_analysis_wizard	
 Below, we will show a typical session of this wizard. We will continue our example.
 ```
@@ -422,7 +422,7 @@ ica_analysis_wizard()
 #                     Welcome to pRocessomics ICA Wizard                     #
 ##############################################################################
 
-This wizard is aimed to guide you for properly perform a ICA on your 
+This wizard is aimed to guide you to properly perform an ICA on your 
 datasets. Please note that this module will only work if data has been 
 already preprocessed with preprocess_wizard() or preprocess_omic_list() 
 functions.Please read 
@@ -441,7 +441,7 @@ Press [enter] to continue...
 We have detected the following datasets available. Please enter the number of 
 the dataset do you want to choose to perform the ICA analysis and press [enter].
 
-If your dataset is not listed please exit pressing [esc]  and re-import your 
+If your dataset is not listed please exit by pressing [esc] and re-import your 
 data.
 
 1: my.preprocessed.list
@@ -467,13 +467,13 @@ Enter one or more numbers separated by spaces, or an empty line to cancel
 1: 1
 ```
 ```
-Importing dataset settings from global environment
+Importing dataset settings from the global environment
 
 Initialrow: 1 	Treatment1 column:  1 	Treatment2: NA 	Initialcolumn:  2
 
 Selected Treatment: 1
 
-Do you agree employing these dataset settings?
+Do you agree to employ these dataset settings?
 
 1: Yes
 2: No
@@ -510,9 +510,9 @@ Press [enter] to continue
 
 
 
-Output object name was not set by user. Employing default name:  
+The output object name was not set by the user. Employing default name:  
 my.preprocessed.list_ica
-my.preprocessed.list_ica has been exported successfuly to your global 
+my.preprocessed.list_ica has been exported successfully to your global 
 environment
 ```
 ```
@@ -534,7 +534,7 @@ Results saved in your working directory, C:/Users/crist/Documents, as
 210112_1315_ica_results.xlsx .
 ```
 ```
-Are your ready to plot ICA results?
+Are you ready to plot ICA results?
 
 1: Yes
 2: No
@@ -595,7 +595,7 @@ Var, represents variables according to their scores to selected components
 6: Composite
 
 Selection: 2
-Now you will select which components will be plot
+Now you will select which components will be plotted
 Component to be plotted in X axis (type 1 for PC1, 2 for PC2, ...)
 1
 Component to be plotted in Y axis (type 1 for PC1, 2 for PC2, ...)
@@ -700,7 +700,7 @@ Var, represents variables according to their scores to selected components
 6: Composite
 
 Selection: 5
-Now you will select which components will be plot
+Now you will select which components will be plotted
 Component to be plotted in X axis (type 1 for PC1, 2 for PC2, ...)
 1
 Component to be plotted in Y axis (type 1 for PC1, 2 for PC2, ...)
@@ -785,7 +785,7 @@ da_analysis_wizard()
 #                     Welcome to pRocessomics DA Wizard                     #
 ##############################################################################
 
-This wizard is aimed to guide you for properly perform a DA on your 
+This wizard is aimed to guide you in properly perform a DA on your 
 datasets, including model tuning and performance estimation. Please note that 
 this module will only work if data has been already preprocessed with 
 preprocess_wizard() or preprocess_omic_list() functions.Please read 
@@ -795,10 +795,10 @@ continuing.
 
 If you have preprocessed the data by yourself please change the class of 
 your datalist to 'POL' before proceeding. But do it at your own risk, no data 
-structure and quality check will be performed. We strongly recommend using 
+structure and a quality check will be performed. We strongly recommend using 
 pRocessomics import, annotation, preprocess and transform functions.
 
-Most of the function employed by this wizard are part of MixOmics package, 
+Most of the function employed by this wizard is part of MixOmics package, 
 please visit 'http://mixomics.org/' for more information and please do not 
 forget citing the work of our colleagues.
 
@@ -812,7 +812,7 @@ We have detected the following datasets available. Please enter the number
 of the dataset do you want to choose to perform the DA analysis and press 
 [enter].
 
-If your dataset is not listed please exit pressing [esc]  and re-import your 
+If your dataset is not listed please exit by pressing [esc]  and re-import your 
 data.
 
 1: my.preprocessed.list
@@ -839,13 +839,13 @@ Enter one or more numbers separated by spaces, or an empty line to cancel
 1: 2
 ```
 ```
-Importing dataset settings from global environment
+Importing dataset settings from the global environment
 
 Initialrow: 1 	Treatment1 column:  1 	Treatment2: NA 	Initialcolumn:  2
 
 Selected Treatment: 1
 
-Do you agree employing these dataset settings?
+Do you agree to employ these dataset settings?
 
 1: Yes
 2: No
@@ -866,9 +866,9 @@ number of the annotation file do you want to use and press [enter].
 
 Selection: 1
 ```
-Sometimes, the discriminant analysis can´permorm a good model for your data. Therefore, you can apply a DA model in order to reduce the number of variables and improve the model with less error. 
+Sometimes, the discriminant analysis can perform a good model for your data. Therefore, you can apply a DA model in order to reduce the number of variables and improve the model with less error. 
 ```
-DA model allows to define the number of variables to be kept after analysis. 
+DA model allows defining the number of variables to be kept after analysis. 
 Depending on the number of retained variables the model will have different 
 performances (see 
 'https://github.com/Valledor/pRocessomics/wiki/Multivariate'). Do you want to 
@@ -905,7 +905,7 @@ It may take a while...
 da_analysis: done!
 Press [enter] to continue
 
-Output object name was not set by user. Employing default name:  
+The output object name was not set by the user. Employing default name:  
 my.preprocessed.list_da
 ```
 ```
@@ -916,7 +916,7 @@ Do you want to save DA results in .xlsx?
 
 Selection: 2
 
-Are your ready to plot DA results?
+Are you ready to plot DA results?
 
 1: Yes
 2: No
@@ -930,9 +930,9 @@ Distance_Ellipse, Distance plot with confidence ellipses according to sample
 groups
 Var, represents variables according to their scores to selected components
 Topscoring, top scoring variables in the selected component
-Network, representation of the relation between variables and selection 
+Network, representation of the relationship between variables and selection 
 vector
-Composite, combination of the most representative plots (Score, Var and 
+Composite, the combination of the most representative plots (Score, Var and 
 Biplot)
 
 1: Distance
@@ -978,9 +978,9 @@ Distance_Ellipse, Distance plot with confidence ellipses according to sample
 groups
 Var, represents variables according to their scores to selected components
 Topscoring, top scoring variables in the selected component
-Network, representation of the relation between variables and selection 
+Network, representation of the relationship between variables and selection 
 vector
-Composite, combination of the most representative plots (Score, Var and 
+Composite, a combination of the most representative plots (Score, Var and 
 Biplot)
 
 1: Distance
@@ -1036,9 +1036,9 @@ Distance_Ellipse, Distance plot with confidence ellipses according to sample
 groups
 Var, represents variables according to their scores to selected components
 Topscoring, top scoring variables in the selected component
-Network, representation of the relation between variables and selection 
+Network, representation of the relationship between variables and selection 
 vector
-Composite, combination of the most representative plots (Score, Var and 
+Composite, a combination of the most representative plots (Score, Var and 
 Biplot)
 
 1: Distance
@@ -1120,9 +1120,9 @@ Distance_Ellipse, Distance plot with confidence ellipses according to sample
 groups
 Var, represents variables according to their scores to selected components
 Topscoring, top scoring variables in the selected component
-Network, representation of the relation between variables and selection 
+Network, representation of the relationship between variables and selection 
 vector
-Composite, combination of the most representative plots (Score, Var and 
+Composite, a combination of the most representative plots (Score, Var and 
 Biplot)
 
 1: Distance
@@ -1173,7 +1173,7 @@ Details
 This function performs a PCA of scaled and centered data.
 
 Value
-A "pcaanalysis" class list containing the main outputs of the PCA which can be plotted by using pRocessomics::pca_plot() function
+A "pcaanalysis" class list containing the main outputs of the PCA can be plotted by using the pRocessomics::pca_plot() function
 ```
 pca <- pca_analysis(
     datalist = my.preprocessed.list,
@@ -1195,7 +1195,7 @@ Arguments:
 * `initialcolumn` First column of numeric data within datasets.
 * `treatment1col` Column number in which treatment 1 is indicated.
 * `treatment2col` Column number in which treatment 2 is indicated (if applicable). If there is only one treatment indicate the same column as treatment1col.
-* `treatment` numeric. Set 1 to split the dataset according to treatment1, 2 to split the dataset according to treatment 2 and 3 to split the dataset according to the combination of both treatments.
+* `treatment` numeric. Set 1 to split the dataset according to treatment1, 2 to split the dataset according to treatment 2, and 3 to split the dataset according to the combination of both treatments.
 * `omiclevel` Vector containing the name/s of omics layers to be analyzed.
 ```
 pca_plot(
@@ -1223,16 +1223,16 @@ Arguments:
 * `compZ` Component to be plotted in Z axis for 3D plots in Score and Var plots, default NULL
 * `plottype` Available options:
     * `Scree` Explained variance plot.
-    * `Score` Sample plot each dot represent a sample.
+    * `Score` Sample plot each dot represents a sample.
   * `Score_Ellipse` Score plot with confidence ellipses by treatment.
   * `Topscoring` Top scoring variables in the selected (PC) principal component.
-  * `Biplot` PCA biplot showing samples and variable.
-  * `Var` Variable plot, each dot represent a variable.
-  * `Composite` Combination of the most representative plots (Score, Var and Biplot).
+  * `Biplot` PCA biplot showing samples and variables.
+  * `Var` Variable plot, each dot represents a variable.
+  * `Composite` Combination of the most representative plots (Score, Var, and Biplot).
   * `All` All aforementioned plots will be exported as .pdf files in your working directory.
-* `useannot` logical. Indicating if annotations should be used or not, please note the previous pca analysis should include annotations.
+* `useannot` logical. Indicating if annotations should be used or not, please note the previous PCA analysis should include annotations.
 * `fontsizes` Vector containing the font sizes to use in the plots.
-* `fortopscoring` Vector indicating the number of the component to be analyzed, the top n loadings to plot and the mode to compute "abs" for absolute value and "posneg" for positive and negative loading analyzed separately.
+* `fortopscoring` Vector indicating the number of the component to be analyzed, the top n loadings to plot, and the mode to compute "abs" for absolute value and "posneg" for positive and negative loading analyzed separately.
 * `confidence` numeric value between 0 and 1 for confidence ellipses in Score_Ellipse plot.
 
 ### ica_analysis() and ica_plot()
@@ -1257,7 +1257,7 @@ Arguments:
 * `treatment1col` Column number in which treatment 1 is indicated.
 * `treatment2col` Column number in which treatment 2 is indicated (if applicable). If there is only one treatment indicate the same column as treatment1col.
 * `treatment` numeric. Set 1 to split the dataset. according to treatment1, 2 to split the dataset according to treatment 2 and 3 to split the dataset according to the combination of both treatments.
-* `ncomp` Integer. Number of components of the model.
+* `ncomp` Integer. The number of components of the model.
 * `omiclevel` Vector containing the name/s of omics layers to be analyzed.
 ```
 ica_plot(
@@ -1275,7 +1275,7 @@ ica_plot(
 ```
 Arguments:
 * `ica_list` ica object to plot, class "icaanalysis"
-* `treatment`numeric value to determine the colors and symbols to be displayed in the plot, used in Score plot and Topscring plot. Available optiones are:
+* `treatment` numeric value to determine the colors and symbols to be displayed in the plot, used in Score plot and Topscring plot. Available options are:
     * `1` to show different colors according to treatment 1 (treatment1col).
     * `2` to show different colors according to treatment 2 (treatment2col).
     * `3` to show different colors according to the combination of both treatments.
@@ -1285,13 +1285,13 @@ Arguments:
 * `compZ` Component to be plotted in Z axis for 3D plots in Score and Var plots, default NULL
 * `plottype` Available options:
     * `Scree`. Explained variance plot.
-    * `Score`. Sample plot each dot represent a sample.
+    * `Score`. Sample plot each dot represents a sample.
     * `Score_Ellipse`. Score plot with confidence ellipses by treatment.
     * `Topscoring`. Top scoring variables in the selected (IC) independent component.
-    * `Var`. Variable plot, each dot represent a variable.
+    * `Var`. In the variable plot, each dot represents a variable.
     * `Composite` Combination of the two most representative plots (Score and Var).
     * `All` All aforementioned plots will be exported as .pdf files in your working directory.
-* `useannot` logical. Indicating if annotation should be used or not, please note the previous ica analysis should include it.
+* `useannot` logical. Indicating if annotation should be used or not, please note the previous ICA analysis should include it.
 * `fontsizes` Vector containing the font sizes to use in the plots.
 * `fortopscoring` Vector indicating the number of the component to be analyzed, the top n loadings to plot and the mode to compute "abs" for absolute value and "posneg" for positive and negative loading analyzed separately.
 * `confidence` Numeric value between 0 and 1 for confidence ellipses in Score_Ellipse plot
@@ -1318,14 +1318,14 @@ Arguments:
 * `datalist` List with different preprocessed omic levels. POL class object.
 * `annotation` optional, pRoAnnot class object created with pRocessomics::importannotation function containing the descriptions of the variables within the datasets.
 * `initialrow` First row of numeric data within datasets.
-`initialcolumn` First column of numeric data within datasets.
+* `initialcolumn` First column of numeric data within datasets.
 * `treatment1col` Column number in which treatment 1 is indicated.
 * `treatment2col`	Column number in which treatment 2 is indicated (if applicable). If there is only one treatment indicate the same column as treatment1col.
 * `treatment` Numeric. Set 1 to split the dataset according to treatment1, 2 to split the dataset according to treatment 2 and 3 to split the dataset according to the combination of both treatments.
 * `omiclevel` Vector containing the name/s of omics layers to be analyzed.
 * `keepX` Number of variables to take into account for the analysis, if set to NULL all variables will be considered.
 * `autotune` Logical, if set to TRUE several KeepX values will be tested and the better (less model error) will be employed.
-* `performance` Logical, analysis of the generated model performance in order to determine the optimum number of caomponents.
+* `performance` Logical, analysis of the generated model performance in order to determine the optimum number of components.
 * `folds` Numeric, the folds in the Mfold cross-validation, maximum allowed 50.
 
 ```
@@ -1349,10 +1349,10 @@ Arguments:
     * `3` to show different colors according to the combination of both treatments.
     * `4` to show different colors according to treatment 1 and different symbols for treatment 2.
 * `plottype` Available options:
-    * `Distance` Sample plot each dot represent a sample.
+    * `Distance` Sample plot each dot represents a sample.
     * `Distance_Ellipse` Distance plot with confidence ellipses by treatment.
-    * `Topscoring` Most representantive loadings according to Distance plot.
-    * `Var` Variable plot, each dot represent a variable. select dataset and annotation.
+    * `Topscoring` Most representative loadings according to Distance plot.
+    * `Var` Variable plot, each dot represents a variable. select dataset and annotation.
     * `Composite` Combination of the two most. representative plots.
     * `Composite_Annotated` Same as composite but with annotations, recommended for exploratory analysis.
     * `Network` Network
@@ -1360,8 +1360,8 @@ Arguments:
 * `variablespace` c("x","y","xy")
 * `useannot` logical. Indicating if annotations should be used or not, please note the previous plsda analysis should include annotations.
 * `fontsizes` Font sizes for plot elements.
-* `cutoff` Cutoff value for network prunning.
-* `fortopscoring` Vector indicating the number of the component to be analyzed, the top n loadings to plot and the mode to compute "abs" for absolute value and "posneg" for positive and negative loading analyzed separately
+* `cutoff` Cutoff value for network running.
+* `fortopscoring` Vector indicating the number of the component to be analyzed, the top n loadings to plot, and the mode to compute "abs" for absolute value and "posneg" for positive and negative loading analyzed separately
 * `confidence` Numeric value between 0 and 1 for confidence ellipses in Distance_Ellipse plot.
 
 

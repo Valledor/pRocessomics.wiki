@@ -54,7 +54,7 @@ Hint: Case (sample) names should be indicated in the first column of each table,
 
 Obviously, you can also do that in a hard way. In this case, you can import the different tables of your different datasets creating a list. The list should be named. It is not necessary to create `_dsettings`file by yourself, it will be created when using `preprocessing_wizard()`.
 ```
- mydatalist <- list("proteins"=table1,"metabolites"=table2,...)
+ mydatalist <- list("proteins" = table1, "metabolites" = table2, ... )
 ```
 
 ## Importing annotations
@@ -174,14 +174,12 @@ Please select file with annotations (xls, xlsx, or txt).
 
 
 Press [enter] to open the window (note that it can be opened behind this window)
-
 ```
 The user must have at least four columns corresponding to gene/transcript/protein/metabolite identifier.  We recommend naming them as IDENTIFIER (character), DESCRIPTION (character), CODE/PATHWAY CODE (numeric), and CODE/PATHWAY DESCRIPTION (character).
 * IDENTIFIER.
 * DESCRIPTION.
 * CODE/PATHWAY CODE.
 * CODE/PATHWAY DESCRIPTION.
-
 ```
 Automatic parsing is not implemented for custom annotation tables.
 

@@ -1,11 +1,11 @@
 ## Introduction
 Data preprocessing is a crucial step before starting your statistical analyses. We have prepared three different wizards that will guide you during this process.
 
-**preprocessing_wizard()** will guide you during [missing value imputation](##-Missing-values-and-data-imputation) (k-nearest neighbors or Random Forests), [prefiltering of your data](##-Pre-filtering-of-data,-variable-consistency) using consistency criterion, and [abundance balancing](##-Abundance-balancing) considering sample-, average-, or treatment- centric approaches.
+* **preprocessing_wizard()** will guide you during [missing value imputation](##-Missing-values-and-data-imputation) (k-nearest neighbors or Random Forests), [prefiltering of your data](##-Pre-filtering-of-data,-variable-consistency) using consistency criterion, and [abundance balancing](##-Abundance-balancing) considering sample-, average-, or treatment- centric approaches.
 
-**transformation_wizard()** will perform direct [transformation](##-Data-transformation) of your datasets (z, cubic root, arcsin, lambda, ...). You can transform each omic level independently, and try different transformations.
+* **transformation_wizard()** will perform direct [transformation](##-Data-transformation) of your datasets (z, cubic root, arcsin, lambda, ...). You can transform each omic level independently, and try different transformations.
 
-**featureselection_wizard()** gives you the opportunity of [filtering](##-Feature-Selection) variables based on their variability. Sometimes you will need more stable variables, sometimes you will want to remove them. This filtering can be performed base on Inter Quartile Range (IQR), statistical value (p or q values), or coefficient of variation (CV).
+* **featureselection_wizard()** gives you the opportunity of [filtering](##-Feature-Selection) variables based on their variability. Sometimes you will need more stable variables, sometimes you will want to remove them. This filtering can be performed base on Inter Quartile Range (IQR), statistical value (p or q values), or coefficient of variation (CV).
 
 In the following lines you will find some explanations for understanding the why and how, and just below some flavor of the [use of the wizards](##-Using-the-wizards). We recommend you following the case studies after this read.
 

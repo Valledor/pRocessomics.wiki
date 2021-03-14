@@ -6,7 +6,7 @@ With pRocessomics you will be able to perform several analyses that allow the us
 These methods build components that aggregate observable variables (e.g. transcript, proteins, metabolites) to summarize the source of variation in the data. Thus, reduce data dimension and help to capture and explain variation (actual information) in the data. This would be difficult with conventional statistical methods.
 
 The multivariate methods can be divided into two main groups (supervised and non-supervised). In pRocessomics, you can apply PCA and ICA (non-supervised methods) and sPLS-DA (supervised method). Furthermore, each multivariate analysis has its own wizard which guides you to obtain the different interactive visualization plots and tables. 
-+ **pca_analysis_wizard()** will guide you during the PCA analysis and will give you the necessary results to identify trends or patterns in your data. These patterns will be able to show you if there are sample clustering related to the different treatments or if there are samples with experimental bias. 
++ **pca_analysis_wizard()** will guide you during the PCA analysis and will give you the necessary results to identify trends or patterns in your data. These patterns will be able to show you if there is sample clustering related to the different treatments or if there are samples with experimental bias. 
 + **ica_analysis_wizard()** will guide you during the ICA analysis and, such as the PCA analysis, will give you the necessary results to identify trends or patterns in your data. But, in this case, the goal is to find a linear representation of independent variables so that the components are statistically independent, or as independent as possible.
 + **da_analysis_wizard()** will guide you during the sPLS-DA analysis that will help you to classify your samples into known classes or to know how informative are your data (proteins, transcripts, metabolites, ...) for the previous classification. And, such as the PCA, this analysis will help you to select the variables that promote the sample grouping.
 
@@ -24,8 +24,8 @@ The results of PCA are usually discussed in terms of scores and loadings (see th
 ### Independent Component Analysis (ICA)
 
 linear representation of nongaussian data so that the components are statistically independent, or as independent as possible.
-### sparce Partial Least Squared Discriminant Analysis (sPLS-DA)
-sPLS-DA also allows to perform variable selection and classification. But with this approach, you can select the most predictive (the most discriminative variables ). Moreover, sPLS-DA is a **supervised methods** and it selects the variables with respect to different sample classes or treatment. 
+### sparse Partial Least Squared Discriminant Analysis (sPLS-DA)
+sPLS-DA also allows performing variable selection and classification. But with this approach, you can select the most predictive (the most discriminative variables ). Moreover, sPLS-DA is **supervised method** and it selects the variables with respect to different sample classes or treatments. 
 With sPLS-DA you can select the optimal number of components and number of variables in each component. Then, you can evaluate the sPLS-DA tunning with DA model.
 ```
 ```
@@ -46,7 +46,7 @@ pca_analysis_wizard()
 #                           Welcome to pRocessomics PCA Wizard                           #
 ##########################################################################################
 
-This wizard is aimed to guide you for properly perform a PCA on your datasets. Please 
+This wizard is aimed to guide you to properly perform a PCA on your datasets. Please 
 note that this module will only work if data has been already preprocessed with 
 preprocess_wizard() or preprocess_omic_list() functions.Please read 
 'https://github.com/Valledor/pRocessomics/wiki/Multivariate' before continuing.
@@ -86,7 +86,7 @@ level(s) you want to process and press [enter]
 Enter one or more numbers separated by spaces, or an empty line to cancel
 1: 1
 
-Importing dataset settings from global environment
+Importing dataset settings from the global environment
 
 Initialrow: 1 	Treatment1 column:  1 	Treatment2: NA 	Initialcolumn:  2
 

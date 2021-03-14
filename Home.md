@@ -16,7 +16,7 @@ pRocessomics is a simple but feature-rich pipeline for the statistical processin
 * [Descriptives and Univariate analyses](Univariate-analyses)
 * [Qualitative analyses and Venn plots](Qualitative-analyses-and-Venn-diagram)
 * [Heatmaps and clustering. Functional groups](Heatmaps-and-Clustering)
-* [Multivariate analyses: PCA, ICA, DA](multivariate)
+* [Multivariate analyses: PCA, ICA, DA](Multivariate-analyses)
 * [Integrative analyses: PLS, DIABLO, MCOA. Interaction networks](integrative-and-interaction-networks)
 * [Customizing graphical outputs](Customizing-graphical-outputs)
 * Learn by doing:

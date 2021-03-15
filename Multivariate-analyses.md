@@ -36,6 +36,7 @@ sPLS-DA also allows performing variable selection and classification. But with t
 With sPLS-DA you can select the optimal number of components and number of variables in each component. Then, you can evaluate the sPLS-DA tunning with the DA model.
 
 In the figure below, you can see the DA model previously performing keepX (left figure) and after performing keepX (right figure).
+
 ![](https://github.com/Valledor/pRocessomics/blob/master/img/8.da_performing_keepX.png)
 ![](8.da_performing_keepX.png)
 
@@ -65,7 +66,7 @@ preprocess and transform functions.
 
 Press [enter] to continue...
 ```
-
+The wizard tells you the different datasets available and a full description of levels and treatment. Also, the wizard will ask you which level o choice and analysis settings (different experimental factors).
 ```
 We have detected the following datasets available. Please enter the number of the 
 dataset do you want to choose to perform the PCA analysis and press [enter].
@@ -128,6 +129,7 @@ Single thread computing. It may take a while...
 pca_analysis: done!
 Press [enter] to continue
 ```
+After the PCA was calculated, the wizard will ask you if you want to save the results.
 ```
 The output object name was not set by the user. Employing default name:  
 my.preprocessed.list_pca
@@ -139,8 +141,6 @@ Do you want to save PCA results in .XLSX?
 2: No
 
 Selection: 1
-```
-```
 Saving...
 EXPORTING PCA TABLES
 A single core will be used. It may take a while...
@@ -152,6 +152,7 @@ Done!
 Results saved in your working directory, C:/Users/crist/Documents, as 
 201223_1116_pca_results.xlsx .
 ```
+Then, the wizard will ask you if you want to plot the results.
 ```
 Are you ready to plot PCA results?
 
@@ -178,7 +179,7 @@ Biplot, PCA biplot showing samples and variables, Score + Var
 ```
 The next plot represents the variance explained by each component.
 
-![]()
+![](https://github.com/Valledor/pRocessomics/blob/master/img/8.pca_Scree_plot_proteome.png)
 ![](8.pca_Scree_plot_proteome.png)
 
 Then, you will be asked if you want to save the plot and if you want to try another plot type.
@@ -256,7 +257,8 @@ Selection: 1
 
 The next plot represents samples according to their scores to selected principal components (PCs). You will be able to choose which will be the represented components. Also, you will be able to plot a 2 dimensions plot (2 components) or a 3 dimensions plot (3 components).
 
-![]()
+
+![](https://github.com/Valledor/pRocessomics/blob/master/img/8.pca_Score_plot_proteome.png)
 ![](8.pca_Score_plot_proteome.png)
 ```
 Please select the results you want to plot
@@ -315,8 +317,9 @@ Selection: 1
 ```
 The next plot shows top scoring variables in the first principal component. 
 
-![]()
+![](https://github.com/Valledor/pRocessomics/blob/master/img/8.pca_Topscoring_plot_proteome.png)
 ![](8.pca_Topscoring_plot_proteome.png)
+
 ```
 Please select the results you want to plot
 Scree, showing the variance explained by each component, and also the accumulative.
@@ -369,7 +372,7 @@ Also, you will be able to plot the loadings (variables). In this case, dot color
 
 ##LAURA## Se acaban los colores y si se observa bien se ven puntos blancos superpuestos.
 
-![]()
+![](https://github.com/Valledor/pRocessomics/blob/master/img/8.pca_Var_plot_proteome.png)
 ![](8.pca_Var_plot_proteome.png)
 
 ```
@@ -414,15 +417,17 @@ PCA_analysis_Wizard: Duty Accomplished.
 Session log, 201223_1145_PCAWzrdLog.txt has been saved in your working 
 directory: C:/Users/crist/Documents
 ```
-![]()
+![](https://github.com/Valledor/pRocessomics/blob/master/img/8.pca_Composite_plot_proteome.png)
 ![](8.pca_Composite_plot_proteome.png)
 
 In the working directory is going to save the .xlsx file and file that contains all the wizard dialogue and the answered questions.
+
 ### ica_analysis_wizard	
 Below, we will show a typical session of this wizard. We will continue our example.
 ```
 ica_analysis_wizard()
 ```
+The first steps are the same as the PCA.
 ```
 ##############################################################################
 #                     Welcome to pRocessomics ICA Wizard                     #
@@ -431,14 +436,14 @@ ica_analysis_wizard()
 This wizard is aimed to guide you to properly perform an ICA on your 
 datasets. Please note that this module will only work if data has been 
 already preprocessed with preprocess_wizard() or preprocess_omic_list() 
-functions.Please read 
+functions. Please read 
 'https://github.com/Valledor/pRocessomics/wiki/Multivariate' before 
 continuing.
 
 
 If you have preprocessed the data by yourself please change the class of 
 your datalist to 'POL' before proceeding. But do it at your own risk, no data 
-structure and quality check will be performed. We strongly recommend using 
+structure and a quality check will be performed. We strongly recommend using 
 pRocessomics import, annotation, preprocess and transform functions.
 
 Press [enter] to continue...
@@ -453,8 +458,7 @@ data.
 1: my.preprocessed.list
 
 Selection: 1
-```
-```
+
 You have selected my.preprocessed.list dataset. This dataset has the following 
 omic levels:
 
@@ -471,8 +475,7 @@ of the level(s) you want to process and press [enter]
 
 Enter one or more numbers separated by spaces, or an empty line to cancel
 1: 1
-```
-```
+
 Importing dataset settings from the global environment
 
 Initialrow: 1 	Treatment1 column:  1 	Treatment2: NA 	Initialcolumn:  2
@@ -499,8 +502,7 @@ number of the annotation file do you want to use and press [enter].
 1: my.data.annot
 
 Selection: 1
-```
-```
+
 How many Independent Components (ncomp) do you want to determine?
 2
 
@@ -521,6 +523,8 @@ my.preprocessed.list_ica
 my.preprocessed.list_ica has been exported successfully to your global 
 environment
 ```
+And like PCA, the wizard will ask you if you want to save the results and plot them. 
+
 ```
 Do you want to save ICA results in .xlsx?
 
@@ -575,7 +579,7 @@ Saving...
 Plot saved in your working directory, C:/Users/crist/Documents, as 
 210112_1315_ica_Scree_plot.pdf
 ```
-![]()
+![](https://github.com/Valledor/pRocessomics/blob/master/img/8.ica_Scree_plot_proteome.png)
 ![](8.ica_Scree_plot_proteome.png)
 ```
 Do you want to try any other ICA plot type?
@@ -624,8 +628,9 @@ Saving...
 Plot saved in your working directory, C:/Users/crist/Documents, as 
 210112_1315_ica_Score_plot.pdf
 ```
-![]()
+![](https://github.com/Valledor/pRocessomics/blob/master/img/8.ica_Score_plot_proteome.png)
 ![](8.ica_Score_plot_proteome.png)
+
 ```
 Do you want to try any other ICA plot type?
 
@@ -680,7 +685,7 @@ Saving...
 Plot saved in your working directory, C:/Users/crist/Documents, as 
 210112_1316_ica_Topscoring_plot.pdf
 ```
-![]()
+![](https://github.com/Valledor/pRocessomics/blob/master/img/8.ica_Topscoring_plot_proteome.png)
 ![](8.ica_Topscoring_plot_proteome.png)
 ```
 Do you want to try any other ICA plot type?
@@ -730,7 +735,7 @@ Plot saved in your working directory, C:/Users/crist/Documents, as
 210112_1320_ica_Var_plot.pdf
 
 ```
-![]()
+![](https://github.com/Valledor/pRocessomics/blob/master/img/8.ica_Var_plot_proteome.png)
 ![](8.ica_Var_plot_proteome.png)
 ```
 Do you want to try any other ICA plot type?
@@ -779,395 +784,13 @@ ICA_analysis_Wizard: Duty Accomplished.
 Session log, 210112_1314_ICAWzrdLog.txt has been saved in your working 
 directory: C:/Users/crist/Documents
 ```
-![]()
+![](https://github.com/Valledor/pRocessomics/blob/master/img/8.ica_Composite_plot_proteome.png)
 ![](8.ica_Composite_plot_proteome.png)
+
 ### da_analysis_wizard
-Below, we will show a typical session of this wizard. We will continue our example.
-```
-da_analysis_wizard()
-```
-```
-##############################################################################
-#                     Welcome to pRocessomics DA Wizard                     #
-##############################################################################
 
-This wizard is aimed to guide you in properly perform a DA on your 
-datasets, including model tuning and performance estimation. Please note that 
-this module will only work if data has been already preprocessed with 
-preprocess_wizard() or preprocess_omic_list() functions.Please read 
-'https://github.com/Valledor/pRocessomics/wiki/Multivariate' before 
-continuing.
 
 
-If you have preprocessed the data by yourself please change the class of 
-your datalist to 'POL' before proceeding. But do it at your own risk, no data 
-structure and a quality check will be performed. We strongly recommend using 
-pRocessomics import, annotation, preprocess and transform functions.
-
-Most of the function employed by this wizard is part of MixOmics package, 
-please visit 'http://mixomics.org/' for more information and please do not 
-forget citing the work of our colleagues.
-
-***Currently pRocessomics only allows DA models of two components***
-
-Press [enter] to continue...
-```
-
-```
-We have detected the following datasets available. Please enter the number 
-of the dataset do you want to choose to perform the DA analysis and press 
-[enter].
-
-If your dataset is not listed please exit by pressing [esc]  and re-import your 
-data.
-
-1: my.preprocessed.list
-
-Selection: 1
-```
-
-```
-You have selected my.preprocessed.list dataset. This dataset has the 
-following omic levels:
-
-proteome, metabolome, geneexpression, physiology
-
-We have detected the following levels in your data. Please enter the 
-number(s) of the level(s) you want to process and press [enter].
-
-
-1:   proteome
-2:   metabolome
-3:   geneexpression
-4:   physiology
-
-Enter one or more numbers separated by spaces, or an empty line to cancel
-1: 2
-```
-```
-Importing dataset settings from the global environment
-
-Initialrow: 1 	Treatment1 column:  1 	Treatment2: NA 	Initialcolumn:  2
-
-Selected Treatment: 1
-
-Do you agree to employ these dataset settings?
-
-1: Yes
-2: No
-
-Selection: 1
-```
-```
-Do you want to add annotations to this analysis?
-
-1: Yes
-2: No
-
-Selection: 1
-We have detected the following annotation files available. Please enter the 
-number of the annotation file do you want to use and press [enter].
-
-1: my.data.annot
-
-Selection: 1
-```
-Sometimes, the discriminant analysis can perform a good model for your data. Therefore, you can apply a DA model in order to reduce the number of variables and improve the model with less error. 
-```
-DA model allows defining the number of variables to be kept after analysis. 
-Depending on the number of retained variables the model will have different 
-performances (see 
-'https://github.com/Valledor/pRocessomics/wiki/Multivariate'). Do you want to 
-autotune the model (yes) or employ all variables (no)?
-
-1: Yes
-2: No
-
-Selection: 2
-```
-Then, you can see a plot that shows the classification error rate
-```
-Do you want to estimate the performance of the model after finishing the 
-analysis?
-
-1: Yes
-2: No
-
-Selection: 1
-
-Out of  118 initial variables,  0 have been found to be empty and dropped from the analysis
-
-CALCULATING DA
-
-Single thread computing. It may take a while...
-
-
-Finished!
-
-
-Analyzing model performance
-It may take a while...
-
-da_analysis: done!
-Press [enter] to continue
-
-The output object name was not set by the user. Employing default name:  
-my.preprocessed.list_da
-```
-```
-Do you want to save DA results in .xlsx?
-
-1: Yes
-2: No
-
-Selection: 2
-
-Are you ready to plot DA results?
-
-1: Yes
-2: No
-
-Selection: 1
-```
-```
-Please select the results you want to plot
-Distance, represents samples according to their scores to selected components
-Distance_Ellipse, Distance plot with confidence ellipses according to sample 
-groups
-Var, represents variables according to their scores to selected components
-Topscoring, top scoring variables in the selected component
-Network, representation of the relationship between variables and selection 
-vector
-Composite, the combination of the most representative plots (Score, Var and 
-Biplot)
-
-1: Distance
-2: Distance_Ellipse
-3: Var
-4: Topscoring
-5: Network
-6: Composite
-
-Selection: 3
-Do you want to use annotations with your plot?
-
-1: Yes
-2: No
-
-Selection: 2
-Do you want to export the current plot?
-
-1: Yes
-2: No
-
-Selection: 1
-Saving...
-
- 
-Plot saved in your working directory, C:/Users/crist/Documents, as 
-210112_1251_da_Var_plot.pdf
-```
-![]()
-![](.png)
-
-```
-Do you want to try any other DA plot type?
-
-1: Yes
-2: No
-
-Selection: 1
-
-Please select the results you want to plot
-Distance, represents samples according to their scores to selected components
-Distance_Ellipse, Distance plot with confidence ellipses according to sample 
-groups
-Var, represents variables according to their scores to selected components
-Topscoring, top scoring variables in the selected component
-Network, representation of the relationship between variables and selection 
-vector
-Composite, a combination of the most representative plots (Score, Var and 
-Biplot)
-
-1: Distance
-2: Distance_Ellipse
-3: Var
-4: Topscoring
-5: Network
-6: Composite
-
-Selection: 4
-Do you want to use annotations with your plot?
-
-1: Yes
-2: No
-
-Selection: 2
-Which component number do you want to analyze?
-1
-How many of top scoring variables do you want to plot?
-15
-Which mode do you want to use?
-the mode to compute abs for absolute value and posneg for positive and 
-negative loading analyzed separately
-
-1: abs
-2: posneg
-
-Selection: 1
-Do you want to export the current plot?
-
-1: Yes
-2: No
-
-Selection: 1
-Saving...
-
- 
-Plot saved in your working directory, C:/Users/crist/Documents, as 
-210112_1252_da_Topscoring_plot.pdf
-```
-
-```
-Do you want to try any other DA plot type?
-
-1: Yes
-2: No
-
-Selection: 1
-
-Please select the results you want to plot
-Distance, represents samples according to their scores to selected components
-Distance_Ellipse, Distance plot with confidence ellipses according to sample 
-groups
-Var, represents variables according to their scores to selected components
-Topscoring, top scoring variables in the selected component
-Network, representation of the relationship between variables and selection 
-vector
-Composite, a combination of the most representative plots (Score, Var and 
-Biplot)
-
-1: Distance
-2: Distance_Ellipse
-3: Var
-4: Topscoring
-5: Network
-6: Composite
-
-Selection: 5
-Do you want to use annotations with your plot?
-
-1: Yes
-2: No
-
-Selection: 1
-Please select the correlation value cutoff for plotting edges and thus 
-selecting variable nodes.
-
-Introduce a value [0:1] and press [enter]:0.75
-
-Call:
- mixOmics::splsda(X = variablesforda, Y = as.factor(vtreatments), ncomp = 2, mode = "regression", keepX = keepX) 
-
- sPLS-DA (regression mode) with 2 sPLS-DA components. 
- You entered data X of dimensions: 15 118 
- You entered data Y with 5 classes. 
-
- Selection of [118] [118] variables on each of the sPLS-DA components on the X data set. 
- No Y variables can be selected. 
-
- Main numerical outputs: 
- -------------------- 
- loading vectors: see object$loadings 
- variates: see object$variates 
- variable names: see object$names 
-
- Functions to visualise samples: 
- -------------------- 
- plotIndiv, plotArrow, cim 
-
- Functions to visualise variables: 
- -------------------- 
- plotVar, plotLoadings, network, cim 
-
- Other functions: 
- -------------------- 
- selectVar, tune, perf, auc 
-Do you want to export the current plot?
-
-1: Yes
-2: No
-
-Selection: 1
-Saving...
-
-Exporting network plot. It may take a while
-
-Exporting gml network for Cytoscape. It may take a while
-
-
-Plot saved in your working directory, C:/Users/crist/Documents, as 
-210112_1253_da_Network_plot.pdf
-```
-
-
-
-
-```
-Do you want to try any other DA plot type?
-
-1: Yes
-2: No
-
-Selection: 1
-Please select the results you want to plot
-Distance, represents samples according to their scores to selected components
-Distance_Ellipse, Distance plot with confidence ellipses according to sample 
-groups
-Var, represents variables according to their scores to selected components
-Topscoring, top scoring variables in the selected component
-Network, representation of the relationship between variables and selection 
-vector
-Composite, a combination of the most representative plots (Score, Var and 
-Biplot)
-
-1: Distance
-2: Distance_Ellipse
-3: Var
-4: Topscoring
-5: Network
-6: Composite
-
-Selection: 6
-Do you want to use annotations with your plot?
-
-1: Yes
-2: No
-
-Selection: 2
-Do you want to export the current plot?
-
-1: Yes
-2: No
-
-Selection: 1
-Saving...
-
- 
-Plot saved in your working directory, C:/Users/crist/Documents, as 
-210112_1254_da_Composite_plot.pdf
-
-Do you want to try any other DA plot type?
-
-1: Yes
-2: No
-
-Selection: 2
-
-DA_analysis_Wizard: Duty Accomplished.
-Session log, 210112_1254_DAWzrdLog.txt has been saved in your working 
-directory: C:/Users/crist/Documents
-```
 
 
 ## Using the independent functions

@@ -36,8 +36,8 @@ sPLS-DA also allows performing variable selection and classification. But with t
 With sPLS-DA you can select the optimal number of components and number of variables in each component. Then, you can evaluate the sPLS-DA tunning with the DA model.
 
 In the figure below, you can see the DA model previously performing keepX (left figure) and after performing keepX (right figure).
-![](https://github.com/Valledor/pRocessomics/blob/master/img/8.da_performing_keepX.png.png)
-![](8.da_performing_keepX.png.png)
+![](https://github.com/Valledor/pRocessomics/blob/master/img/8.da_performing_keepX.png)
+![](8.da_performing_keepX.png)
 
 Sometimes, the optimized model doesn´t improve the model, but you can detect which are the best biomarkers and the lowest number of them for construct the model. 
 

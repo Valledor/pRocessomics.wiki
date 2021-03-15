@@ -370,7 +370,8 @@ Selection: 1
 ```
 Also, you will be able to plot the loadings (variables). In this case, dot colors explain the annotation information related to functional categories.
 
-##LAURA## Se acaban los colores y si se observa bien se ven puntos blancos superpuestos.
+
+:question: Se acaban los colores y si se observa bien se ven puntos blancos superpuestos.
 
 ![](https://github.com/Valledor/pRocessomics/blob/master/img/8.pca_Var_plot_proteome.png)
 ![](8.pca_Var_plot_proteome.png)

@@ -21,19 +21,25 @@ The results of PCA are usually discussed in terms of scores and loadings (see th
 ![](https://github.com/Valledor/pRocessomics/blob/master/img/8.pca_scores_loadings.png)
 ![](8.pca_scores_loadings.png)
 
+An important aspect of PCA is that the scores matrix and loading matrix share similar geometric properties. This way, a comparison of the plots can be used to identify, which variables (loadings) are most important for separating the different samples (scores).
+
 ### Independent Component Analysis (ICA)
+ICA is also an **unsupervised method** which objective is clustering and dimension reduction. But, it is recommended for nongaussian data. ICA components are statistically independent, or as independent as possible. 
 
-linear representation of nongaussian data so that the components are statistically independent, or as independent as possible.
+For more information read the following work: *Hyvärinen, A. & Oja, E. Independent Component Analysis: Algorithms and Applications. Neural Networks 13, 411–430 (2000)*.
+
+![](https://github.com/Valledor/pRocessomics/blob/master/img/8.ica_scores_loadings.png)
+![](8.ica_scores_loadings.png)
+
 ### sparse Partial Least Squared Discriminant Analysis (sPLS-DA)
-sPLS-DA also allows performing variable selection and classification. But with this approach, you can select the most predictive (the most discriminative variables ). Moreover, sPLS-DA is **supervised method** and it selects the variables with respect to different sample classes or treatments. 
+sPLS-DA also allows performing variable selection and classification. But with this approach, you can select the most predictive (the most discriminative variables). Moreover, sPLS-DA is **supervised method** and it selects the variables with respect to different sample classes or treatments. 
 With sPLS-DA you can select the optimal number of components and number of variables in each component. Then, you can evaluate the sPLS-DA tunning with the DA model.
-```
-```
-In the figure below, you can see the DA model previously performing keepX (left figure) and after performing keepX (right figure).
-![]()
-![]()
 
-### Encotrar buen ejemplo para DA_model
+In the figure below, you can see the DA model previously performing keepX (left figure) and after performing keepX (right figure).
+![](https://github.com/Valledor/pRocessomics/blob/master/img/8.da_performing_keepX.png)
+![](8.da_performing_keepX.png)
+
+Sometimes, the optimized model doesn´t improve the model, but you can detect which are the best biomarkers and the lowest number of them for construct the model. 
 
 ## Using the wizards
 ### pca_analysis_wizard	

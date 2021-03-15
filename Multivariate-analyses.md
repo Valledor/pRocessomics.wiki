@@ -788,15 +788,391 @@ directory: C:/Users/crist/Documents
 ![](8.ica_Composite_plot_proteome.png)
 
 ### da_analysis_wizard
+```
+da_analysis_wizard()
+```
+Below, we will show a typical session of this wizard. We will continue our example.
+```
+##############################################################################
+#                     Welcome to pRocessomics DA Wizard                     #
+##############################################################################
+
+This wizard is aimed to guide you in properly perform a DA on your 
+datasets, including model tuning and performance estimation. Please note that 
+this module will only work if data has been already preprocessed with 
+preprocess_wizard() or preprocess_omic_list() functions.Please read 
+'https://github.com/Valledor/pRocessomics/wiki/Multivariate' before 
+continuing.
 
 
+If you have preprocessed the data by yourself please change the class of 
+your datalist to 'POL' before proceeding. But do it at your own risk, no data 
+structure and quality check will be performed. We strongly recommend using 
+pRocessomics import, annotation, preprocess and transform functions.
+
+Most of the function employed by this wizard is part of MixOmics package, 
+please visit 'http://mixomics.org/' for more information and please do not 
+forget citing the work of our colleagues.
+
+***Currently pRocessomics only allows DA models of two components***
+
+Press [enter] to continue...
+
+We have detected the following datasets available. Please enter the number 
+of the dataset do you want to choose to perform the DA analysis and press 
+[enter].
+
+If your dataset is not listed please exit pressing [esc]  and re-import your 
+data.
+
+1: my.preprocessed.list
+
+Selection: 1
+
+You have selected my.preprocessed.list dataset. This dataset has the 
+following omic levels:
+
+proteome, metabolome, geneexpression, physiology
+
+We have detected the following levels in your data. Please enter the 
+number(s) of the level(s) you want to process and press [enter].
 
 
+1:   proteome
+2:   metabolome
+3:   geneexpression
+4:   physiology
 
+Enter one or more numbers separated by spaces, or an empty line to cancel
+1: 2
+
+Importing dataset settings from the global environment
+
+Initialrow: 1 	Treatment1 column:  1 	Treatment2: NA 	Initialcolumn:  2
+
+Selected Treatment: 1
+
+Do you agree to employ these dataset settings?
+
+1: Yes
+2: No
+
+Selection: 1
+
+Do you want to add annotations to this analysis?
+
+1: Yes
+2: No
+
+Selection: 1
+We have detected the following annotation files available. Please enter the 
+number of the annotation file do you want to use and press [enter].
+
+1: my.data.annot
+
+Selection: 1
+```
+Sometimes, the discriminant analysis can permorm a good model for your data. Therefore, you can apply a DA model in order to reduce the number of variables and improve the model with less error. 
+```
+DA model allows to define the number of variables to be kept after analysis. 
+Depending on the number of retained variables the model will have different 
+performances (see 
+'https://github.com/Valledor/pRocessomics/wiki/Multivariate'). Do you want to 
+autotune the model (yes) or employ all variables (no)?
+
+1: Yes
+2: No
+
+Selection: 2
+```
+Then, you can see a plot that shows the classification error rate
+```
+Do you want to estimate the performance of the model after finishing the 
+analysis?
+
+1: Yes
+2: No
+
+Selection: 1
+
+Out of  118 initial variables,  0 have been found to be empty and dropped from the analysis
+
+CALCULATING DA
+
+Single thread computing. It may take a while...
+
+
+Finished!
+
+
+Analyzing model performance
+It may take a while...
+
+da_analysis: done!
+Press [enter] to continue
+
+Output object name was not set by user. Employing default name:  
+my.preprocessed.list_da
+```
+As the previous wizard, it will ask you if you want to save and plot the results.
+```
+Do you want to save DA results in .xlsx?
+
+1: Yes
+2: No
+
+Selection: 2
+
+Are your ready to plot DA results?
+
+1: Yes
+2: No
+
+Selection: 1
+```
+```
+Please select the results you want to plot
+Distance, represents samples according to their scores to selected components
+Distance_Ellipse, Distance plot with confidence ellipses according to sample 
+groups
+Var, represents variables according to their scores to selected components
+Topscoring, top scoring variables in the selected component
+Network, representation of the relationship between variables and selection 
+vector
+Composite, the combination of the most representative plots (Score, Var and 
+Biplot)
+
+1: Distance
+2: Distance_Ellipse
+3: Var
+4: Topscoring
+5: Network
+6: Composite
+
+Selection: 3
+Do you want to use annotations with your plot?
+
+1: Yes
+2: No
+
+Selection: 2
+Do you want to export the current plot?
+
+1: Yes
+2: No
+
+Selection: 1
+Saving...
+
+ 
+Plot saved in your working directory, C:/Users/crist/Documents, as 
+210112_1251_da_Var_plot.pdf
+```
+![](https://github.com/Valledor/pRocessomics/blob/master/img/8.da_Var_plot_metabolome.png)
+![](8.da_Var_plot_metabolome.png)
+```
+Do you want to try any other DA plot type?
+
+1: Yes
+2: No
+
+Selection: 1
+
+Please select the results you want to plot
+Distance, represents samples according to their scores to selected components
+Distance_Ellipse, Distance plot with confidence ellipses according to sample 
+groups
+Var, represents variables according to their scores to selected components
+Topscoring, top scoring variables in the selected component
+Network, representation of the relation between variables and selection 
+vector
+Composite, combination of the most representative plots (Score, Var and 
+Biplot)
+
+1: Distance
+2: Distance_Ellipse
+3: Var
+4: Topscoring
+5: Network
+6: Composite
+
+Selection: 4
+Do you want to use annotations with your plot?
+
+1: Yes
+2: No
+
+Selection: 2
+Which component number do you want to analyze?
+1
+How many of top scoring variables do you want to plot?
+15
+Which mode do you want to use?
+the mode to compute abs for absolute value and posneg for positive and 
+negative loading analyzed separately
+
+1: abs
+2: posneg
+
+Selection: 1
+Do you want to export the current plot?
+
+1: Yes
+2: No
+
+Selection: 1
+Saving...
+
+ 
+Plot saved in your working directory, C:/Users/crist/Documents, as 
+210112_1252_da_Topscoring_plot.pdf
+```
+![](https://github.com/Valledor/pRocessomics/blob/master/img/8.da_Topscoring_plot_metabolome.png)
+![](8.da_Topscoring_plot_metabolome.png)
+```
+Do you want to try any other DA plot type?
+
+1: Yes
+2: No
+
+Selection: 1
+
+Please select the results you want to plot
+Distance, represents samples according to their scores to selected components
+Distance_Ellipse, Distance plot with confidence ellipses according to sample 
+groups
+Var, represents variables according to their scores to selected components
+Topscoring, top scoring variables in the selected component
+Network, representation of the relationship between variables and selection 
+vector
+Composite, the combination of the most representative plots (Score, Var and 
+Biplot)
+
+1: Distance
+2: Distance_Ellipse
+3: Var
+4: Topscoring
+5: Network
+6: Composite
+
+Selection: 5
+Do you want to use annotations with your plot?
+
+1: Yes
+2: No
+
+Selection: 1
+Please select the correlation value cutoff for plotting edges and thus 
+selecting variable nodes.
+
+Introduce a value [0:1] and press [enter]:0.75
+
+Call:
+ mixOmics::splsda(X = variablesforda, Y = as.factor(vtreatments), ncomp = 2, mode = "regression", keepX = keepX) 
+
+ sPLS-DA (regression mode) with 2 sPLS-DA components. 
+ You entered data X of dimensions: 15 118 
+ You entered data Y with 5 classes. 
+
+ Selection of [118] [118] variables on each of the sPLS-DA components on the X data set. 
+ No Y variables can be selected. 
+
+ Main numerical outputs: 
+ -------------------- 
+ loading vectors: see object$loadings 
+ variates: see object$variates 
+ variable names: see object$names 
+
+ Functions to visualise samples: 
+ -------------------- 
+ plotIndiv, plotArrow, cim 
+
+ Functions to visualise variables: 
+ -------------------- 
+ plotVar, plotLoadings, network, cim 
+
+ Other functions: 
+ -------------------- 
+ selectVar, tune, perf, auc 
+Do you want to export the current plot?
+
+1: Yes
+2: No
+
+Selection: 1
+Saving...
+
+Exporting network plot. It may take a while
+
+Exporting gml network for Cytoscape. It may take a while
+
+
+Plot saved in your working directory, C:/Users/crist/Documents, as 
+210112_1253_da_Network_plot.pdf
+```
+![](https://github.com/Valledor/pRocessomics/blob/master/img/8.da_network_metabolome.png)
+![](8.da_network_metabolome.png)
+```
+Do you want to try any other DA plot type?
+
+1: Yes
+2: No
+
+Selection: 1
+Please select the results you want to plot
+Distance, represents samples according to their scores to selected components
+Distance_Ellipse, Distance plot with confidence ellipses according to sample 
+groups
+Var, represents variables according to their scores to selected components
+Topscoring, top scoring variables in the selected component
+Network, representation of the relation between variables and selection 
+vector
+Composite, combination of the most representative plots (Score, Var and 
+Biplot)
+
+1: Distance
+2: Distance_Ellipse
+3: Var
+4: Topscoring
+5: Network
+6: Composite
+
+Selection: 6
+Do you want to use annotations with your plot?
+
+1: Yes
+2: No
+
+Selection: 2
+Do you want to export the current plot?
+
+1: Yes
+2: No
+
+Selection: 1
+Saving...
+
+ 
+Plot saved in your working directory, C:/Users/crist/Documents, as 
+210112_1254_da_Composite_plot.pdf
+```
+![](https://github.com/Valledor/pRocessomics/blob/master/img/8.da_Composite_plot_metabolome.png)
+![](8.da_Composite_plot_metabolome.png)
+```
+Do you want to try any other DA plot type?
+
+1: Yes
+2: No
+
+Selection: 2
+
+DA_analysis_Wizard: Duty Accomplished.
+Session log, 210112_1254_DAWzrdLog.txt has been saved in your working 
+directory: C:/Users/crist/Documents
+```
 ## Using the independent functions
+
 ### pca_analysis() and pca_plot()	
-
-
 A function to perform a Principal Component Analysis on the given dataset or dataset levels
 Details
 This function performs a PCA of scaled and centered data.
